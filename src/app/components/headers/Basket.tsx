@@ -7,7 +7,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import { useHistory } from "react-router-dom";
 import { CartItem } from "../../../lib/types/search";
-import { formatPrice, Messages, serverApi } from "../../../lib/config";
+import { formatPrice, serverApi } from "../../../lib/config";
 import { useGlobals } from "../../hooks/useGlobals";
 import OrderService from "../../services/OrderService";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
@@ -17,9 +17,11 @@ interface BasketProps {
   onRemove: (item: CartItem) => void;
   onDelete: (item: CartItem) => void;
   onDeleteAll: () => void;
+  setLoginOpen: (isOpen: boolean) => void;
 }
 export default function Basket(props: BasketProps) {
-  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = props;
+  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll, setLoginOpen } =
+    props;
   const { authMember, setOrderBuilder } = useGlobals();
   const history = useHistory();
 
@@ -45,7 +47,11 @@ export default function Basket(props: BasketProps) {
   const proceedOrderHandler = async () => {
     try {
       handleClose();
-      if (!authMember) throw new Error(Messages.error2);
+      // ECOLOOP: login qilinmagan bo'lsa alert o'rniga login oynasini ochamiz
+      if (!authMember) {
+        setLoginOpen(true);
+        return;
+      }
 
       const order = new OrderService();
       await order.createOrder(cartItems);

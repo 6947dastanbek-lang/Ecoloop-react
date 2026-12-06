@@ -90,6 +90,7 @@ export default function HomeNavbar(props: HomeNavbarProps) {
               onRemove={onRemove}
               onDelete={onDelete}
               onDeleteAll={onDeleteAll}
+              setLoginOpen={setLoginOpen}
             />
             {!authMember ? (
               <Box>

@@ -90,6 +90,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
               onRemove={onRemove}
               onDelete={onDelete}
               onDeleteAll={onDeleteAll}
+              setLoginOpen={setLoginOpen}
             />
             {!authMember ? (
               <Box>
