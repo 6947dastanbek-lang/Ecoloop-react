@@ -3,7 +3,7 @@ import { Container, Stack, Box, TextField } from "@mui/material";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import TabContext from "@mui/lab/TabContext";
-import LocationOnIcon from "@mui/icons-material/LocationOn";
+import LoopMark from "../../components/loop";
 import PausedOrders from "./PausedOrders";
 import ProcessOrders from "./ProcessOrders";
 import FinishedOrders from "./FinishedOrders";
@@ -19,6 +19,19 @@ import { useHistory } from "react-router-dom";
 import { serverApi } from "../../../lib/config";
 import { MemberType } from "../../../lib/enums/member.enum";
 
+// ECOLOOP: karta raqamini 4 tadan guruhlash, muddatni MM/YY ko'rinishiga keltirish
+const formatCardNumber = (raw: string) =>
+  raw
+    .replace(/\D/g, "")
+    .slice(0, 16)
+    .replace(/(.{4})(?=.)/g, "$1 ");
+const formatExpiry = (raw: string) => {
+  const digits = raw.replace(/\D/g, "").slice(0, 4);
+  return digits.length > 2
+    ? `${digits.slice(0, 2)}/${digits.slice(2)}`
+    : digits;
+};
+
 /** REDUX SLICE & SELECTOR **/
 const actionDispatch = (dispatch: Dispatch) => ({
   setPausedOrders: (data: Order[]) => dispatch(setPausedOrders(data)),
@@ -33,6 +46,9 @@ export default function OrdersPage() {
   const history = useHistory();
 
   const [value, setValue] = useState("1");
+  const [cardNumber, setCardNumber] = useState<string>("");
+  const [cardExpiry, setCardExpiry] = useState<string>("");
+  const [cardName, setCardName] = useState<string>("");
   const [orderInquiry, setOrderInquiry] = useState<OrderInquiry>({
     page: 1,
     limit: 5,
@@ -100,69 +116,107 @@ export default function OrdersPage() {
                 className={"order-user-avatar"}
                 alt=""
               />
-              <span className={"order-user-name"}>
-                {authMember?.memberNick}
-              </span>
-              <span className={"order-user-prof"}>
-                {authMember?.memberType === MemberType.STORE
-                  ? "Store"
-                  : "Member"}{" "}
-                · {authMember?.memberPoints ?? 0} eco points
-              </span>
-            </Box>
-            <Box className={"order-user-address"}>
-              <LocationOnIcon fontSize="small" />
-              <div className={"spec-address-txt"}>
-                {authMember?.memberAddress
-                  ? authMember.memberAddress
-                  : "No delivery address yet. Add one on My Page."}
+              <div>
+                <span className={"order-user-name"}>
+                  {authMember?.memberNick}
+                </span>
+                <span className={"order-user-prof"}>
+                  {authMember?.memberType === MemberType.STORE
+                    ? "Store"
+                    : "Member"}
+                </span>
               </div>
             </Box>
+            <dl className={"member-facts"}>
+              <div>
+                <dt>Eco points</dt>
+                <dd className={"points"}>{authMember?.memberPoints ?? 0}</dd>
+              </div>
+              <div>
+                <dt>Delivery to</dt>
+                <dd>
+                  {authMember?.memberAddress
+                    ? authMember.memberAddress
+                    : "Add an address on My Page"}
+                </dd>
+              </div>
+            </dl>
           </Box>
+
           <Box className={"order-payment-box"}>
             <h3>Payment card</h3>
+            {/* ECOLOOP: kiritilgan ma'lumot kartada darhol ko'rinadi */}
+            <div className={"card-preview"} aria-hidden="true">
+              <div className={"card-top"}>
+                <span className={"card-chip"} />
+                <LoopMark size={44} strokeWidth={14} stroke={"#7fc48f"} />
+              </div>
+              <div className={"card-number"}>
+                {cardNumber || "•••• •••• •••• ••••"}
+              </div>
+              <div className={"card-bottom"}>
+                <span>{cardName || authMember?.memberNick || "Your name"}</span>
+                <span>{cardExpiry || "MM/YY"}</span>
+              </div>
+            </div>
             <Stack spacing={1.5}>
               <TextField
-                label="Card number"
+                placeholder="Card number"
                 variant="outlined"
                 size="small"
                 fullWidth
-                inputProps={{ maxLength: 19 }}
+                value={cardNumber}
+                onChange={(e) =>
+                  setCardNumber(formatCardNumber(e.target.value))
+                }
+                inputProps={{
+                  maxLength: 19,
+                  inputMode: "numeric",
+                  "aria-label": "Card number",
+                }}
               />
-
               <Stack direction="row" spacing={1.5}>
                 <TextField
-                  label="Expiry"
                   placeholder="MM/YY"
                   variant="outlined"
                   size="small"
                   fullWidth
-                  inputProps={{ maxLength: 5 }}
+                  value={cardExpiry}
+                  onChange={(e) => setCardExpiry(formatExpiry(e.target.value))}
+                  inputProps={{
+                    maxLength: 5,
+                    inputMode: "numeric",
+                    "aria-label": "Expiry date",
+                  }}
                 />
-
                 <TextField
-                  label="CVC"
+                  placeholder="CVC"
                   variant="outlined"
                   size="small"
                   fullWidth
-                  inputProps={{ maxLength: 3 }}
+                  inputProps={{
+                    maxLength: 3,
+                    inputMode: "numeric",
+                    "aria-label": "CVC",
+                  }}
                 />
               </Stack>
-
               <TextField
-                label="Cardholder name"
+                placeholder="Name on card"
                 variant="outlined"
                 size="small"
                 fullWidth
+                value={cardName}
+                onChange={(e) => setCardName(e.target.value)}
+                inputProps={{ "aria-label": "Name on card" }}
               />
-
-              <Box className={"user-media-box"}>
-                <img src="/icons/western-card.svg" alt="Western Union" />
-                <img src="/icons/master-card.svg" alt="Mastercard" />
-                <img src="/icons/paypal-card.svg" alt="PayPal" />
-                <img src="/icons/visa-card.svg" alt="Visa" />
-              </Box>
             </Stack>
+            <Box className={"user-media-box"}>
+              <span>We accept</span>
+              <img src="/icons/visa-card.svg" alt="Visa" />
+              <img src="/icons/master-card.svg" alt="Mastercard" />
+              <img src="/icons/paypal-card.svg" alt="PayPal" />
+            </Box>
           </Box>
         </Stack>
       </Container>
