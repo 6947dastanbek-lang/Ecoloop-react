@@ -237,6 +237,31 @@
   aspect-ratio: 1;
   object-fit: cover;
 }
+.thumbs-area {
+  width: 100%;
+  margin-top: 12px;
+}
+.thumbs-area .swiper-slide {
+  cursor: pointer;
+  border-radius: var(--radius_m);
+  overflow: hidden;
+  border: 2px solid transparent;
+  opacity: 0.6;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+.thumbs-area .swiper-slide:hover {
+  opacity: 0.9;
+}
+.thumbs-area .swiper-slide-thumb-active {
+  opacity: 1;
+  border-color: var(--ink);
+}
+.thumb-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
 .chosen-product-info {
   flex: 1;
   min-width: 0;
