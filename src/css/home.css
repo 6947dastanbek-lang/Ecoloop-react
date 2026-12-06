@@ -288,17 +288,50 @@
   border-radius: var(--radius_m);
   box-sizing: border-box;
 }
-.event_ECO_FRIENDLY {
+.event_TREES,
+.chip_TREES {
   --chip: var(--moss);
 }
-.event_RECYCLED {
+.event_CLEANUP,
+.chip_CLEANUP {
   --chip: var(--cobalt);
 }
-.event_SMALL_FURNITURE {
+.event_COMMUNITY,
+.chip_COMMUNITY {
   --chip: var(--amber);
 }
-.event_UPCYCLED {
+.event_CHARITY,
+.chip_CHARITY {
   --chip: var(--plum);
+}
+.event-tags {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.event-status {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.status_DONE {
+  background: var(--moss_light);
+  color: var(--ink);
+}
+.status_UPCOMING {
+  border: 1px solid var(--line);
+  color: var(--ink_soft);
+}
+.event-result {
+  margin: 0 0 6px;
+  font: 700 17px var(--font_display);
+  color: var(--moss);
+}
+.event-funded {
+  color: var(--ink) !important;
+  font-weight: 600;
 }
 .event-title {
   margin-top: 14px;
