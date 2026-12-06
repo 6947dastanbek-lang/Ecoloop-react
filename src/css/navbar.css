@@ -96,6 +96,61 @@
   color: #b8c6bc;
   max-width: 46ch;
 }
+.profit-split {
+  margin-top: 32px;
+  max-width: 46ch;
+}
+.profit-split-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #dfe7e1;
+  margin-bottom: 10px;
+}
+.profit-bar {
+  display: flex;
+  gap: 4px;
+  height: 10px;
+}
+.profit-bar span {
+  border-radius: 999px;
+  background: var(--dot);
+}
+.profit-legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 12px 0 0;
+  padding: 0;
+  font-size: 14px;
+  color: #b8c6bc;
+}
+.profit-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.profit-legend li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.profit-legend b {
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.profit-events {
+  --dot: var(--moss_light);
+}
+.profit-partners {
+  --dot: #7fa8e8;
+}
+.profit-charity {
+  --dot: #e3b45c;
+}
 .signup {
   display: flex;
   align-items: center;

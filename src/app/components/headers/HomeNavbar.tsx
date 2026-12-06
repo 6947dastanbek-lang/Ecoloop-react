@@ -141,12 +141,35 @@ export default function HomeNavbar(props: HomeNavbarProps) {
         <Stack className={"header-frame"}>
           <Stack className={"detail"}>
             <Box className={"head-main-txt"}>
-              Good things deserve a second loop
+              Shop here. The profit goes back to the planet.
             </Box>
             <Box className={"wel-txt"}>
-              Eco-friendly, recycled and upcycled goods plus small furniture from one
-              Seoul store, delivered across Korea. Every paid order earns you an
-              eco point.
+              Eco-friendly, recycled and upcycled goods plus small furniture
+              from one Seoul store. Our profit pays for clean-ups and tree
+              planting, supports eco partners around the world and goes to
+              environmental charities.
+            </Box>
+            {/* ECOLOOP: foyda qayerga ketishini ko'rsatadigan chiziq */}
+            <Box className={"profit-split"}>
+              <span className={"profit-split-title"}>
+                Where every ₩10,000 of profit goes
+              </span>
+              <div className={"profit-bar"} aria-hidden="true">
+                <span className={"profit-events"} style={{ flex: 5 }} />
+                <span className={"profit-partners"} style={{ flex: 3 }} />
+                <span className={"profit-charity"} style={{ flex: 2 }} />
+              </div>
+              <ul className={"profit-legend"}>
+                <li className={"profit-events"}>
+                  <b>₩5,000</b> eco events worldwide
+                </li>
+                <li className={"profit-partners"}>
+                  <b>₩3,000</b> global eco partners
+                </li>
+                <li className={"profit-charity"}>
+                  <b>₩2,000</b> charity donations
+                </li>
+              </ul>
             </Box>
             <Box className={"signup"}>
               {!authMember ? (
