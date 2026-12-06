@@ -231,7 +231,7 @@
 .event_RECYCLED {
   --chip: var(--cobalt);
 }
-.event_SECOND_HAND {
+.event_SMALL_FURNITURE {
   --chip: var(--amber);
 }
 .event_UPCYCLED {

@@ -16,12 +16,12 @@ export const plans = [
     category: "RECYCLED",
   },
   {
-    title: "Winter swap market",
-    desc: "Swap coats, books and toys with neighbours. Leftovers go to our second-hand shelf.",
+    title: "Pallet stool workshop",
+    desc: "Build your own stool from a used pallet. Tools and wood are on us; ticket money goes to tree planting.",
     author: "Mangwon community",
     date: "Dec 28",
     location: "Mangwon-dong, Seoul",
-    category: "SECOND_HAND",
+    category: "SMALL_FURNITURE",
   },
   {
     title: "Zero-waste kitchen class",

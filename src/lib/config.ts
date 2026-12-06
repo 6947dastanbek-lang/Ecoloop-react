@@ -15,7 +15,7 @@ export const formatPrice = (price: number): string =>
 export const CategoryLabel: Record<string, string> = {
   ECO_FRIENDLY: "Eco-friendly",
   RECYCLED: "Recycled",
-  SECOND_HAND: "Second-hand",
+  SMALL_FURNITURE: "Small furniture",
   UPCYCLED: "Upcycled",
 };
 export const ConditionLabel: Record<string, string> = {

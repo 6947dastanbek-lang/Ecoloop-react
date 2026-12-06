@@ -61,7 +61,7 @@
 .chip_RECYCLED {
   --chip: var(--cobalt);
 }
-.chip_SECOND_HAND {
+.chip_SMALL_FURNITURE {
   --chip: var(--amber);
 }
 .chip_UPCYCLED {

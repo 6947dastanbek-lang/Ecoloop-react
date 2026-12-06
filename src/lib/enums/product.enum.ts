@@ -13,6 +13,6 @@ export enum ProductStatus {
 export enum ProductCategory {
   ECO_FRIENDLY = "ECO_FRIENDLY",
   RECYCLED = "RECYCLED",
-  SECOND_HAND = "SECOND_HAND",
+  SMALL_FURNITURE = "SMALL_FURNITURE",
   UPCYCLED = "UPCYCLED",
 }

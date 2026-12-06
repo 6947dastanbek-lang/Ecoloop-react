@@ -17,8 +17,8 @@ export default function Footer() {
               ecoloop
             </Link>
             <Box className={"foot-desc-txt"}>
-              One Seoul store for eco-friendly, recycled, second-hand and
-              upcycled goods. We keep useful things in use for longer.
+              One Seoul store for eco-friendly, recycled and
+              upcycled goods plus small furniture. We keep useful things in use for longer.
             </Box>
           </Stack>
           <Stack className="footer-columns">

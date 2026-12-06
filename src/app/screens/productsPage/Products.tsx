@@ -51,9 +51,9 @@ const makers = [
     category: ProductCategory.ECO_FRIENDLY,
   },
   {
-    name: "Haebangchon Thrift",
-    note: "Checked and cleaned second-hand clothing",
-    category: ProductCategory.SECOND_HAND,
+    name: "Euljiro Wood Shop",
+    note: "Stools and shelves from pallets, crates and cable drums",
+    category: ProductCategory.SMALL_FURNITURE,
   },
   {
     name: "Incheon Bottle Works",
@@ -64,7 +64,7 @@ const makers = [
 const categories = [
   ProductCategory.ECO_FRIENDLY,
   ProductCategory.RECYCLED,
-  ProductCategory.SECOND_HAND,
+  ProductCategory.SMALL_FURNITURE,
   ProductCategory.UPCYCLED,
 ];
 export default function Products(props: ProductsProps) {

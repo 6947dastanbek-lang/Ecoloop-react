@@ -144,7 +144,7 @@ export default function HomeNavbar(props: HomeNavbarProps) {
               Good things deserve a second loop
             </Box>
             <Box className={"wel-txt"}>
-              Eco-friendly, recycled, second-hand and upcycled goods from one
+              Eco-friendly, recycled and upcycled goods plus small furniture from one
               Seoul store, delivered across Korea. Every paid order earns you an
               eco point.
             </Box>
@@ -174,7 +174,7 @@ export default function HomeNavbar(props: HomeNavbarProps) {
             <ul className={"loop-legend"}>
               <li className="chip chip_ECO_FRIENDLY">Eco-friendly</li>
               <li className="chip chip_RECYCLED">Recycled</li>
-              <li className="chip chip_SECOND_HAND">Second-hand</li>
+              <li className="chip chip_SMALL_FURNITURE">Small furniture</li>
               <li className="chip chip_UPCYCLED">Upcycled</li>
             </ul>
           </Box>
