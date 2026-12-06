@@ -70,7 +70,7 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       handleSignupClose();
     } catch (err) {
       console.log(err);
-      handleSignupClose();
+      // ECOLOOP: xato bo'lsa oyna yopilmaydi, foydalanuvchi to'g'rilashi uchun
       sweetErrorHandling(err).then();
     }
   };
@@ -92,7 +92,6 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       handleLoginClose();
     } catch (err) {
       console.log(err);
-      handleLoginClose();
       sweetErrorHandling(err).then();
     }
   };

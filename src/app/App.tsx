@@ -46,7 +46,7 @@ function App() {
     try {
       const member = new MemberService();
       await member.logout();
-      await sweetTopSuccessAlert("success", 700);
+      await sweetTopSuccessAlert("You are logged out", 1200);
 
       localStorage.removeItem("cartData");
       setAuthMember(null);

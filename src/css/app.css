@@ -211,3 +211,100 @@
     padding: 28px 22px;
   }
 }
+
+/* ECOLOOP — xabarlar (toast) va tasdiqlash oynasi (sweetalert2 ustidan) */
+.swal2-popup.eco-alert {
+  width: min(380px, calc(100vw - 32px));
+  padding: 32px 28px 28px;
+  border-radius: var(--radius_l);
+  font-family: var(--font_body);
+}
+.swal2-popup.eco-alert::before {
+  content: "✓";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #e3f2e6;
+  color: var(--moss);
+  font: 700 26px/1 var(--font_display);
+}
+.swal2-popup.eco-alert_error::before {
+  content: "!";
+  background: #fbe6e1;
+  color: var(--alert);
+}
+.swal2-popup.eco-alert .eco-alert-title {
+  padding: 0;
+  font: 700 22px/1.2 var(--font_display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.swal2-popup.eco-alert .eco-alert-text {
+  margin: 8px 0 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink_soft);
+}
+.swal2-container {
+  z-index: 2000 !important;
+}
+
+.swal2-popup.eco-dialog {
+  width: min(420px, calc(100vw - 32px));
+  padding: 28px 28px 24px;
+  border-radius: var(--radius_l);
+  font-family: var(--font_body);
+  text-align: left;
+}
+.swal2-popup.eco-dialog .eco-dialog-title {
+  padding: 0;
+  text-align: left;
+  font: 700 24px/1.2 var(--font_display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.swal2-popup.eco-dialog .eco-dialog-text {
+  margin: 10px 0 0;
+  padding: 0;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink_soft);
+}
+.swal2-popup.eco-dialog .eco-dialog-actions {
+  justify-content: flex-end;
+  width: 100%;
+  margin: 24px 0 0;
+  gap: 10px;
+}
+.eco-btn {
+  padding: 11px 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: 600 15px var(--font_body);
+  cursor: pointer;
+}
+.eco-btn_primary {
+  background: var(--ink);
+  color: #fff;
+}
+.eco-btn_primary:hover {
+  background: var(--moss);
+}
+.eco-btn_ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+.eco-btn_ghost:hover {
+  border-color: var(--ink_faint);
+}
+.eco-btn:focus-visible {
+  outline: 2px solid var(--moss_light);
+  outline-offset: 2px;
+}

@@ -12,7 +12,7 @@ import { Product } from "../../../lib/types/product";
 import { useGlobals } from "../../hooks/useGlobals";
 import { OrderStatus } from "../../../lib/enums/order.enum";
 import OrderService from "../../services/OrderService";
-import { sweetErrorHandling } from "../../../lib/sweetAlert";
+import { sweetConfirm, sweetErrorHandling } from "../../../lib/sweetAlert";
 import { T } from "../../../lib/types/common";
 
 /** REDUX SLICE & SELECTOR **/
@@ -41,7 +41,12 @@ export default function PausedOrders(props: PausedOrdersProps) {
         orderStatus: OrderStatus.DELETE,
       };
 
-      const confirmation = window.confirm("Do you want to delete the order?");
+      const confirmation = await sweetConfirm(
+        "Cancel this order?",
+        "The items go back on the shelf. You can order them again any time.",
+        "Cancel order",
+        "Keep order",
+      );
       if (confirmation) {
         const order = new OrderService();
         await order.updateOrder(input);
@@ -64,8 +69,10 @@ export default function PausedOrders(props: PausedOrdersProps) {
         orderStatus: OrderStatus.PROCESS,
       };
 
-      const confirmation = window.confirm(
-        "Do you want to proceed with payment?",
+      const confirmation = await sweetConfirm(
+        "Pay for this order?",
+        "Part of the profit from this order goes to eco projects and partners around the world.",
+        "Pay now",
       );
 
       if (confirmation) {

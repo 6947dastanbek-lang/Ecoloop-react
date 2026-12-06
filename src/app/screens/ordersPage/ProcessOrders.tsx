@@ -13,7 +13,7 @@ import { Product } from "../../../lib/types/product";
 import { useGlobals } from "../../hooks/useGlobals";
 import { OrderStatus } from "../../../lib/enums/order.enum";
 import OrderService from "../../services/OrderService";
-import { sweetErrorHandling } from "../../../lib/sweetAlert";
+import { sweetConfirm, sweetErrorHandling } from "../../../lib/sweetAlert";
 import { T } from "../../../lib/types/common";
 
 /** REDUX SLICE & SELECTOR **/
@@ -41,7 +41,12 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
         orderStatus: OrderStatus.FINISH,
       };
 
-      const confirmation = window.confirm("Have you received your order?");
+      const confirmation = await sweetConfirm(
+        "Did your order arrive?",
+        "We will move it to finished orders.",
+        "Yes, it arrived",
+        "Not yet",
+      );
 
       if (confirmation) {
         const order = new OrderService();
