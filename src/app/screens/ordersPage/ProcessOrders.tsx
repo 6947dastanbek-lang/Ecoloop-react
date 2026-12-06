@@ -2,6 +2,7 @@ import React from "react";
 import { Box, Stack } from "@mui/material";
 import Button from "@mui/material/Button";
 import TabPanel from "@mui/lab/TabPanel";
+import OrderHead from "./OrderHead";
 import moment from "moment";
 
 import { useSelector } from "react-redux";
@@ -65,6 +66,7 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
         {processOrders.map((order: Order) => {
           return (
             <Box key={order._id} className={"order-main-box"}>
+              <OrderHead order={order} step={2} />
               <Box className={"order-box-scroll"}>
                 {order?.orderItems?.map((item: OrderItem) => {
                   const product: Product = order.productData.filter(

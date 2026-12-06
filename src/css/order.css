@@ -30,6 +30,67 @@
 }
 
 /* ---------- ORDER CARD ---------- */
+.order-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line_soft);
+}
+.order-head-info {
+  display: flex;
+  flex-direction: column;
+}
+.order-head-info strong {
+  font: 700 17px var(--font_display);
+  letter-spacing: -0.01em;
+}
+.order-head-info span {
+  font-size: 13px;
+  color: var(--ink_faint);
+}
+.order-steps {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--ink_faint);
+}
+.order-steps li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.order-steps li + li::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  margin: 0 10px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.order-step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  box-sizing: border-box;
+}
+.order-steps li.done {
+  color: var(--ink);
+  font-weight: 600;
+}
+.order-steps li.done .order-step-dot {
+  border-color: var(--moss);
+  background: var(--moss);
+}
+.order-steps li.done::before {
+  background: var(--moss);
+}
 .order-main-box {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -43,7 +104,7 @@
 }
 .orders-name-price {
   display: grid;
-  grid-template-columns: 52px 1fr auto;
+  grid-template-columns: 64px 1fr auto;
   align-items: center;
   gap: 14px;
   padding: 10px 0;
@@ -53,8 +114,8 @@
   border-bottom: none;
 }
 .order-product-img {
-  width: 52px;
-  height: 52px;
+  width: 64px;
+  height: 64px;
   border-radius: var(--radius_s);
   object-fit: cover;
   background: var(--paper);
@@ -109,6 +170,37 @@
 .data-compl {
   font-size: 13px;
   color: var(--ink_faint);
+}
+.order-actions .MuiButton-root {
+  border-radius: 999px;
+  padding: 8px 20px;
+  text-transform: none;
+  font: 600 14px var(--font_body);
+  box-shadow: none;
+}
+.order-actions .pay-button.MuiButton-root,
+.order-actions .verify-button.MuiButton-root {
+  background: var(--ink);
+  color: #fff;
+}
+.order-actions .pay-button.MuiButton-root:hover,
+.order-actions .verify-button.MuiButton-root:hover {
+  background: var(--moss);
+  box-shadow: none;
+}
+.order-actions .cancel-button.MuiButton-root {
+  border-color: var(--line);
+  color: var(--ink_soft);
+}
+.order-actions .cancel-button.MuiButton-root:hover {
+  border-color: var(--alert);
+  color: var(--alert);
+  background: transparent;
+}
+.order-eco-note {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--moss);
 }
 .done-badge {
   padding: 4px 12px;

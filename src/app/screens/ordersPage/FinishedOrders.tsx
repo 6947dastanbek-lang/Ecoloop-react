@@ -1,6 +1,7 @@
 import React from "react";
 import { Box, Stack } from "@mui/material";
 import TabPanel from "@mui/lab/TabPanel";
+import OrderHead from "./OrderHead";
 
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
@@ -23,6 +24,7 @@ export default function FinishedOrders() {
         {finishedOrders.map((order: Order) => {
           return (
             <Box key={order._id} className={"order-main-box"}>
+              <OrderHead order={order} step={3} />
               <Box className={"order-box-scroll"}>
                 {order?.orderItems?.map((item: OrderItem) => {
                   const product: Product = order.productData.filter(
@@ -31,7 +33,11 @@ export default function FinishedOrders() {
                   const imagePath = `${serverApi}/${product.productImages[0]}`;
                   return (
                     <Box key={item._id} className={"orders-name-price"}>
-                      <img src={imagePath} className={"order-product-img"} alt="" />
+                      <img
+                        src={imagePath}
+                        className={"order-product-img"}
+                        alt=""
+                      />
                       <p className={"title-product"}>{product.productName}</p>
                       <Box className={"price-box"}>
                         <span className="unit">
@@ -49,7 +55,8 @@ export default function FinishedOrders() {
               <Box className={"total-price-box"}>
                 <Box className={"box-total"}>
                   <span>
-                    Products <b>{formatPrice(order.orderTotal - order.orderDelivery)}</b>
+                    Products{" "}
+                    <b>{formatPrice(order.orderTotal - order.orderDelivery)}</b>
                   </span>
                   <span>
                     Delivery <b>{formatPrice(order.orderDelivery)}</b>
@@ -59,7 +66,9 @@ export default function FinishedOrders() {
                   </span>
                 </Box>
                 <Box className="order-actions">
-                  <span className="done-badge">Delivered</span>
+                  <span className="order-eco-note">
+                    Thanks — this order helped fund eco projects
+                  </span>
                 </Box>
               </Box>
             </Box>
@@ -68,9 +77,7 @@ export default function FinishedOrders() {
 
         {!finishedOrders ||
           (finishedOrders.length == 0 && (
-            <Box className="no-data">
-              No finished orders yet.
-            </Box>
+            <Box className="no-data">No finished orders yet.</Box>
           ))}
       </Stack>
     </TabPanel>

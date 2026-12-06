@@ -2,6 +2,7 @@ import React from "react";
 import { Box, Stack } from "@mui/material";
 import Button from "@mui/material/Button";
 import TabPanel from "@mui/lab/TabPanel";
+import OrderHead from "./OrderHead";
 
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
@@ -92,6 +93,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
         {pausedOrders.map((order: Order) => {
           return (
             <Box key={order._id} className={"order-main-box"}>
+              <OrderHead order={order} step={1} />
               <Box className={"order-box-scroll"}>
                 {order?.orderItems?.map((item: OrderItem) => {
                   const product: Product = order.productData.filter(
