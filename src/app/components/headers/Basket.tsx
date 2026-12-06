@@ -1,0 +1,185 @@
+import React from "react";
+import { Box, Button, Stack } from "@mui/material";
+import IconButton from "@mui/material/IconButton";
+import Badge from "@mui/material/Badge";
+import Menu from "@mui/material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
+import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
+import { useHistory } from "react-router-dom";
+import { CartItem } from "../../../lib/types/search";
+import { formatPrice, Messages, serverApi } from "../../../lib/config";
+import { useGlobals } from "../../hooks/useGlobals";
+import OrderService from "../../services/OrderService";
+import { sweetErrorHandling } from "../../../lib/sweetAlert";
+interface BasketProps {
+  cartItems: CartItem[];
+  onAdd: (item: CartItem) => void;
+  onRemove: (item: CartItem) => void;
+  onDelete: (item: CartItem) => void;
+  onDeleteAll: () => void;
+}
+export default function Basket(props: BasketProps) {
+  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = props;
+  const { authMember, setOrderBuilder } = useGlobals();
+  const history = useHistory();
+
+  const itemsPrice: number = cartItems.reduce(
+    (a: number, c: CartItem) => a + c.quantity * c.price,
+    0,
+  );
+
+  const shippingCost: number = itemsPrice < 50000 ? 3000 : 0;
+
+  const totalPrice = itemsPrice + shippingCost;
+
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const open = Boolean(anchorEl);
+  /** HANDLERS **/
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl(e.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+  // (CALL)] proceedOrderHandler: order.createOrder() chaqirish, savatchani tozalash va orderBuilder ni yangilash
+  const proceedOrderHandler = async () => {
+    try {
+      handleClose();
+      if (!authMember) throw new Error(Messages.error2);
+
+      const order = new OrderService();
+      await order.createOrder(cartItems);
+
+      onDeleteAll();
+      setOrderBuilder(new Date());
+      history.push("/orders");
+    } catch (err) {
+      console.log(err);
+      sweetErrorHandling(err).then();
+    }
+  };
+  return (
+    <Box className={"hover-line"}>
+      <IconButton
+        aria-label="cart"
+        id="basic-button"
+        className="basket-button"
+        aria-controls={open ? "basic-menu" : undefined}
+        aria-haspopup="true"
+        aria-expanded={open ? "true" : undefined}
+        onClick={handleClick}
+      >
+        <Badge badgeContent={cartItems.length} color="secondary">
+          <ShoppingBagOutlinedIcon />
+        </Badge>
+      </IconButton>
+      <Menu
+        anchorEl={anchorEl}
+        id="account-menu"
+        open={open}
+        onClose={handleClose}
+        slotProps={{ paper: { elevation: 0, className: "basket-paper" } }}
+        transformOrigin={{ horizontal: "right", vertical: "top" }}
+        anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
+      >
+        <Stack className={"basket-frame"}>
+          <Box className={"all-check-box"}>
+            {cartItems.length === 0 ? (
+              <div className="basket-empty">
+                <strong>Your basket is empty</strong>
+                <span>Add products from the Products page.</span>
+              </div>
+            ) : (
+              <Stack
+                flexDirection={"row"}
+                justifyContent={"space-between"}
+                alignItems={"center"}
+                width={"100%"}
+              >
+                <strong>Basket</strong>
+                <button className="clear-all" onClick={() => onDeleteAll()}>
+                  Remove all
+                </button>
+              </Stack>
+            )}
+          </Box>
+          <Box className={"orders-main-wrapper"}>
+            <Box className={"orders-wrapper"}>
+              {cartItems.map((item: CartItem) => {
+                const imagePath = `${serverApi}/${item.image}`;
+                return (
+                  <Box className={"basket-info-box"} key={item._id}>
+                    <img src={imagePath} className={"product-img"} alt="" />
+                    <div className="basket-item-text">
+                      <span className={"product-name"}>{item.name}</span>
+                      <p className={"product-price"}>
+                        {formatPrice(item.price)} × {item.quantity}
+                      </p>
+                    </div>
+                    <div className="col-2">
+                      <button
+                        onClick={() => onRemove(item)}
+                        className="remove"
+                        aria-label="Decrease quantity"
+                      >
+                        −
+                      </button>
+                      <span className="qty">{item.quantity}</span>
+                      <button
+                        onClick={() => onAdd(item)}
+                        className="add"
+                        aria-label="Increase quantity"
+                      >
+                        +
+                      </button>
+                    </div>
+                    <button
+                      className={"cancel-btn"}
+                      onClick={() => onDelete(item)}
+                      aria-label="Remove item"
+                    >
+                      <CloseIcon fontSize="small" />
+                    </button>
+                  </Box>
+                );
+              })}
+            </Box>
+          </Box>
+          {cartItems.length !== 0 ? (
+            <Box className={"basket-order"}>
+              <div className="basket-sum">
+                <span>Items</span>
+                <span>{formatPrice(itemsPrice)}</span>
+              </div>
+              <div className="basket-sum">
+                <span>Delivery</span>
+                <span>
+                  {shippingCost === 0 ? "Free" : formatPrice(shippingCost)}
+                </span>
+              </div>
+              {shippingCost !== 0 && (
+                <p className="free-hint">
+                  Add {formatPrice(50000 - itemsPrice)} more for free delivery
+                </p>
+              )}
+              <div className="basket-sum basket-total">
+                <span>Total</span>
+                <span>{formatPrice(totalPrice)}</span>
+              </div>
+              <Button
+                onClick={proceedOrderHandler}
+                variant={"contained"}
+                fullWidth
+                className="order-btn"
+              >
+                Place order
+              </Button>
+            </Box>
+          ) : (
+            ""
+          )}
+        </Stack>
+      </Menu>
+    </Box>
+  );
+}

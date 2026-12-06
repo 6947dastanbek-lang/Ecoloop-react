@@ -1,0 +1,25 @@
+export const serverApi: string = `${process.env.REACT_APP_API_URL}`;
+export const Messages = {
+  error1: "Something went wrong!",
+  error2: "Please login first!",
+  error3: "Please fulfill all inputs!",
+  error4: "Message is empty!",
+  error5: "Only images with jpeg, jpg, png format allowed!",
+};
+
+// ECOLOOP: narxlar Koreya voni (KRW) da ko'rsatiladi
+export const formatPrice = (price: number): string =>
+  `₩${Math.round(price).toLocaleString("ko-KR")}`;
+
+// ECOLOOP: enum qiymatlarini UI uchun o'qiladigan nomga aylantirish
+export const CategoryLabel: Record<string, string> = {
+  ECO_FRIENDLY: "Eco-friendly",
+  RECYCLED: "Recycled",
+  SECOND_HAND: "Second-hand",
+  UPCYCLED: "Upcycled",
+};
+export const ConditionLabel: Record<string, string> = {
+  NEW: "New",
+  LIKE_NEW: "Like new",
+  USED: "Used",
+};

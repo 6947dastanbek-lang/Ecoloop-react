@@ -1,0 +1,49 @@
+/* ECOLOOP — shared tokens (admin panel bilan bir xil) */
+:root {
+  --paper: #f2f4f1;
+  --surface: #ffffff;
+  --ink: #17231c;
+  --ink_soft: #4f5d54;
+  --ink_faint: #6b786f;
+  --line: #d9dfd8;
+  --line_soft: #e7ebe6;
+
+  --moss: #3e7b4f;
+  --moss_light: #7fc48f;
+  --cobalt: #2e5bd8;
+  --amber: #b97a0f;
+  --plum: #8a4fa3;
+  --alert: #c2412d;
+
+  --font_display: "Bricolage Grotesque", "Helvetica Neue", sans-serif;
+  --font_body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --radius_s: 8px;
+  --radius_m: 14px;
+  --radius_l: 22px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font_body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

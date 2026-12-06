@@ -1,0 +1,86 @@
+.help-page {
+  padding: 48px 0 96px;
+}
+.help-container {
+  max-width: 860px !important;
+}
+.help-menu {
+  border-bottom: 1px solid var(--line);
+}
+.help-main-content .MuiTabPanel-root {
+  padding: 24px 0 0;
+}
+.rules-frame {
+  margin: 0;
+  padding: 8px 28px 8px 48px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius_m);
+}
+.rules-frame li {
+  padding: 14px 0;
+  line-height: 1.6;
+  border-bottom: 1px solid var(--line_soft);
+}
+.rules-frame li:last-child {
+  border-bottom: none;
+}
+.accordion-menu .MuiAccordion-root {
+  border: 1px solid var(--line);
+  border-bottom: none;
+}
+.accordion-menu .MuiAccordion-root:first-of-type {
+  border-radius: var(--radius_m) var(--radius_m) 0 0;
+}
+.accordion-menu .MuiAccordion-root:last-of-type {
+  border-bottom: 1px solid var(--line);
+  border-radius: 0 0 var(--radius_m) var(--radius_m);
+}
+.accordion-menu .MuiAccordion-root::before {
+  display: none;
+}
+.admin-letter-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius_m);
+  padding: 28px;
+}
+.admin-letter-frame h2 {
+  margin: 0;
+  font-size: 26px;
+}
+.admin-letter-frame p {
+  margin: 8px 0 20px;
+  color: var(--ink_soft);
+}
+.admin-input-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+}
+.admin-input-box label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink_soft);
+}
+.admin-input-box input,
+.admin-input-box textarea {
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius_s);
+  font: 400 15px var(--font_body);
+  color: var(--ink);
+  background: var(--surface);
+}
+.admin-input-box textarea {
+  height: 130px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+.admin-input-box input:focus,
+.admin-input-box textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+}

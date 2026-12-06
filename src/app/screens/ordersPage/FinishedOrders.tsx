@@ -1,0 +1,78 @@
+import React from "react";
+import { Box, Stack } from "@mui/material";
+import TabPanel from "@mui/lab/TabPanel";
+
+import { useSelector } from "react-redux";
+import { createSelector } from "reselect";
+import { retrieveFinishedOrders } from "./selector";
+import { formatPrice, serverApi } from "../../../lib/config";
+import { Order, OrderItem } from "../../../lib/types/order";
+import { Product } from "../../../lib/types/product";
+
+/** REDUX SLICE & SELECTOR **/
+const finishedOrdersRetriever = createSelector(
+  retrieveFinishedOrders,
+  (finishedOrders) => ({ finishedOrders }),
+);
+export default function FinishedOrders() {
+  const { finishedOrders } = useSelector(finishedOrdersRetriever);
+
+  return (
+    <TabPanel value={"3"} sx={{ px: 0, pt: "20px", pb: 0 }}>
+      <Stack gap={"16px"}>
+        {finishedOrders.map((order: Order) => {
+          return (
+            <Box key={order._id} className={"order-main-box"}>
+              <Box className={"order-box-scroll"}>
+                {order?.orderItems?.map((item: OrderItem) => {
+                  const product: Product = order.productData.filter(
+                    (ele: Product) => item.productId === ele._id,
+                  )[0];
+                  const imagePath = `${serverApi}/${product.productImages[0]}`;
+                  return (
+                    <Box key={item._id} className={"orders-name-price"}>
+                      <img src={imagePath} className={"order-product-img"} alt="" />
+                      <p className={"title-product"}>{product.productName}</p>
+                      <Box className={"price-box"}>
+                        <span className="unit">
+                          {formatPrice(item.itemPrice)} × {item.itemQuantity}
+                        </span>
+                        <span className="line-total">
+                          {formatPrice(item.itemQuantity * item.itemPrice)}
+                        </span>
+                      </Box>
+                    </Box>
+                  );
+                })}
+              </Box>
+
+              <Box className={"total-price-box"}>
+                <Box className={"box-total"}>
+                  <span>
+                    Products <b>{formatPrice(order.orderTotal - order.orderDelivery)}</b>
+                  </span>
+                  <span>
+                    Delivery <b>{formatPrice(order.orderDelivery)}</b>
+                  </span>
+                  <span className="grand">
+                    Total <b>{formatPrice(order.orderTotal)}</b>
+                  </span>
+                </Box>
+                <Box className="order-actions">
+                  <span className="done-badge">Delivered</span>
+                </Box>
+              </Box>
+            </Box>
+          );
+        })}
+
+        {!finishedOrders ||
+          (finishedOrders.length == 0 && (
+            <Box className="no-data">
+              No finished orders yet.
+            </Box>
+          ))}
+      </Stack>
+    </TabPanel>
+  );
+}

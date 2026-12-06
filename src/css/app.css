@@ -1,0 +1,209 @@
+/* ECOLOOP — umumiy komponentlar */
+.section_title {
+  font: 700 32px/1.1 var(--font_display);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.section_head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.section_head p {
+  margin: 6px 0 0;
+  color: var(--ink_soft);
+}
+.section_link {
+  font-weight: 600;
+  color: var(--moss);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.section_link:hover {
+  text-decoration: underline;
+}
+
+.no-data {
+  width: 100%;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--ink_soft);
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius_m);
+}
+
+/* Kategoriya chip — admin panel bilan bir xil */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--chip);
+  background: color-mix(in srgb, var(--chip) 12%, white);
+}
+.chip::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--chip);
+}
+.chip_ECO_FRIENDLY {
+  --chip: var(--moss);
+}
+.chip_RECYCLED {
+  --chip: var(--cobalt);
+}
+.chip_SECOND_HAND {
+  --chip: var(--amber);
+}
+.chip_UPCYCLED {
+  --chip: var(--plum);
+}
+
+/* Mahsulot kartasi (home + products sahifalarida) */
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius_m);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.product-card:hover {
+  border-color: var(--ink_faint);
+  transform: translateY(-2px);
+}
+.product-card .product-img {
+  position: relative;
+  aspect-ratio: 1;
+  background-color: var(--paper);
+  background-size: cover;
+  background-position: center;
+}
+.product-card .product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.product-card .product-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 16px;
+}
+.product-card .product-title {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.product-card .product-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.product-card .product-price {
+  font: 700 18px var(--font_display);
+  font-variant-numeric: tabular-nums;
+}
+.product-card .product-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink_faint);
+  font-size: 13px;
+}
+.product-card .product-views svg {
+  font-size: 16px;
+}
+.condition-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(23, 35, 28, 0.82);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.page-title {
+  margin: 0 0 20px;
+  font: 800 44px/1 var(--font_display);
+  letter-spacing: -0.03em;
+}
+@media (max-width: 960px) {
+  .page-title {
+    font-size: 34px;
+  }
+}
+
+/* ---------- AUTH MODAL ---------- */
+.auth-paper {
+  width: 760px;
+  max-width: 100%;
+  background: var(--surface);
+  border-radius: var(--radius_l);
+  overflow: hidden;
+  outline: none;
+}
+.auth-side {
+  flex: 0 0 44%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 32px;
+  background: var(--ink);
+  color: #fff;
+}
+.auth-side svg {
+  width: 100%;
+  height: auto;
+}
+.auth-side strong {
+  display: block;
+  font: 800 30px/1.05 var(--font_display);
+  letter-spacing: -0.03em;
+}
+.auth-side p {
+  margin: 8px 0 0;
+  color: #b8c6bc;
+}
+.auth-form {
+  flex: 1;
+  gap: 16px;
+  padding: 40px 36px;
+  justify-content: center;
+}
+.auth-form h2 {
+  margin: 0 0 4px;
+  font: 700 28px var(--font_display);
+  letter-spacing: -0.02em;
+}
+.auth-form .MuiButton-root {
+  margin-top: 8px;
+  padding: 12px;
+}
+@media (max-width: 700px) {
+  .auth-side {
+    display: none;
+  }
+  .auth-form {
+    padding: 28px 22px;
+  }
+}
