@@ -105,6 +105,53 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* ---------- PARTNERS ---------- */
+.partner-list {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius_m);
+  overflow: hidden;
+}
+.partner-row {
+  display: grid;
+  grid-template-columns: 1fr 140px 80px 150px;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line_soft);
+}
+.partner-row:last-child {
+  border-bottom: none;
+}
+.partner-head {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  font-size: 13px;
+  color: var(--ink_faint);
+  background: #f8faf7;
+}
+.partner-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.partner-name span {
+  font-size: 14px;
+  color: var(--ink_soft);
+}
+.partner-country,
+.partner-since {
+  color: var(--ink_soft);
+  font-variant-numeric: tabular-nums;
+}
+.partner-funded {
+  text-align: right;
+}
+.partner-row:not(.partner-head) .partner-funded {
+  font: 700 17px var(--font_display);
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- ADVERTISEMENT (eco video) ---------- */
 .ads-banner {
   position: relative;
@@ -406,6 +453,17 @@
   }
   .impact-sentence {
     font-size: 26px;
+  }
+  .partner-row {
+    grid-template-columns: 1fr auto;
+  }
+  .partner-head,
+  .partner-since {
+    display: none !important;
+  }
+  .partner-country {
+    grid-row: 2;
+    font-size: 14px;
   }
   .ads-shade {
     background: linear-gradient(0deg, rgba(20, 32, 25, 0.9) 0%, rgba(20, 32, 25, 0.2) 100%);

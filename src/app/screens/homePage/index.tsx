@@ -6,6 +6,7 @@ import Advertisement from "./Advertisement";
 import Impact from "./Impact";
 import ActiveUsers from "./ActiveUsers";
 import Events from "./Events";
+import Partners from "./Partners";
 import StoreMap from "./StoreMap";
 import { useDispatch } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
@@ -68,6 +69,7 @@ export default function HomePage() {
       <Impact />
       <ActiveUsers />
       <Events />
+      <Partners />
       <StoreMap />
     </div>
   );
