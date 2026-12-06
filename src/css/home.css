@@ -193,6 +193,25 @@
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
+/* ---------- IMPACT (foyda natijasi) ---------- */
+.impact-sentence {
+  margin: 20px 0 0;
+  max-width: 30ch;
+  font: 700 38px/1.3 var(--font_display);
+  letter-spacing: -0.02em;
+  color: var(--ink_soft);
+}
+.impact-num {
+  color: var(--moss);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.impact-note {
+  margin: 20px 0 0;
+  font-size: 14px;
+  color: var(--ink_soft);
+}
+
 /* ---------- TOP MEMBERS ---------- */
 .active-users-frame .cards-frame {
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
@@ -351,6 +370,9 @@
   }
   .ads-text h2 {
     font-size: 30px;
+  }
+  .impact-sentence {
+    font-size: 26px;
   }
   .ads-shade {
     background: linear-gradient(0deg, rgba(20, 32, 25, 0.9) 0%, rgba(20, 32, 25, 0.2) 100%);

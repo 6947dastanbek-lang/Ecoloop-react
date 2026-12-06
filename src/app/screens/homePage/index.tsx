@@ -3,6 +3,7 @@ import Statistics from "./Statistics";
 import PopularProducts from "./PopularProducts";
 import NewProducts from "./NewProducts";
 import Advertisement from "./Advertisement";
+import Impact from "./Impact";
 import ActiveUsers from "./ActiveUsers";
 import Events from "./Events";
 import StoreMap from "./StoreMap";
@@ -64,6 +65,7 @@ export default function HomePage() {
       <PopularProducts />
       <NewProducts />
       <Advertisement />
+      <Impact />
       <ActiveUsers />
       <Events />
       <StoreMap />
