@@ -270,8 +270,9 @@ export default function Products(props: ProductsProps) {
           {/* PAGINATION */}
           <Stack className="pagination-section">
             <Pagination
+              // ECOLOOP: limitdan kam mahsulot kelsa keyingi sahifa yo'q — bo'sh sahifa ko'rsatilmaydi
               count={
-                products.length !== 0
+                products.length === productSearch.limit
                   ? productSearch.page + 1
                   : productSearch.page
               }
