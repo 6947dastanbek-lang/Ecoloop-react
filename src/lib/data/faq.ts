@@ -9,7 +9,11 @@ export const faq = [
   },
   {
     question: "What are eco points?",
-    answer: "You get 1 eco point every time you pay for an order. Members with the most points appear on the home page.",
+    answer: "You get 1 eco point every time you pay for an order. Each point is one order whose profit helped fund eco projects. Members with the most points appear on the home page.",
+  },
+  {
+    question: "Where does the ECOLOOP profit go?",
+    answer: "Half of the profit pays for eco events such as clean-ups and tree planting, 30% goes to our global eco partners and 20% to charity donations. Funded projects and partners are listed on the home page.",
   },
   {
     question: "What do the conditions mean?",
