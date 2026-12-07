@@ -27,6 +27,7 @@ import {
   serverApi,
 } from "../../../lib/config";
 import { CartItem } from "../../../lib/types/search";
+import LoopMark from "../../components/loop";
 
 /** REDUX SLICE & SELECTOR */
 const actionDispatch = (dispatch: Dispatch) => ({
@@ -152,6 +153,14 @@ export default function ChosenProduct(props: ChosenProductProps) {
                   </dd>
                 </div>
               </dl>
+              {/* ECOLOOP: mahsulot foydasi qayerga ketishi */}
+              <p className="mission-note">
+                <LoopMark size={24} strokeWidth={16} stroke="currentColor" />
+                <span>
+                  ECOLOOP profit from this product pays for eco events, global
+                  eco partners and charity.
+                </span>
+              </p>
               <div className={"button-box"}>
                 <Button
                   onClick={(e) => {

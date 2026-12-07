@@ -319,6 +319,19 @@
   align-items: center;
   gap: 6px;
 }
+.mission-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: -12px 0 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--moss);
+}
+.mission-note svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
 .button-box .MuiButton-root {
   padding: 14px;
   font-size: 16px;
