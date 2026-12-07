@@ -336,6 +336,15 @@
   line-height: 1.45;
   color: var(--ink_faint);
 }
+.basket-store-note {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fbf1dc;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+}
 .order-btn.MuiButton-root {
   padding: 11px;
   font-size: 15px;

@@ -5,6 +5,7 @@ export const Messages = {
   error3: "Please fill in all fields.",
   error4: "Message is empty!",
   error5: "Only images with jpeg, jpg, png format allowed!",
+  error6: "You are logged in as the store. Only customers can place orders.",
 };
 
 // ECOLOOP: narxlar Koreya voni (KRW) da ko'rsatiladi

@@ -11,6 +11,7 @@ import { formatPrice, serverApi } from "../../../lib/config";
 import { useGlobals } from "../../hooks/useGlobals";
 import OrderService from "../../services/OrderService";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
+import { MemberType } from "../../../lib/enums/member.enum";
 interface BasketProps {
   cartItems: CartItem[];
   onAdd: (item: CartItem) => void;
@@ -23,6 +24,8 @@ export default function Basket(props: BasketProps) {
   const { cartItems, onAdd, onRemove, onDelete, onDeleteAll, setLoginOpen } =
     props;
   const { authMember, setOrderBuilder } = useGlobals();
+  // ECOLOOP: store (admin) akkaunti profilini o'zgartira oladi, lekin buyurtma bera olmaydi
+  const isStore = authMember?.memberType === MemberType.STORE;
   const history = useHistory();
 
   const itemsPrice: number = cartItems.reduce(
@@ -172,18 +175,27 @@ export default function Basket(props: BasketProps) {
                 <span>Total</span>
                 <span>{formatPrice(totalPrice)}</span>
               </div>
-              <p className="basket-mission">
-                The profit from this order goes to eco events, eco partners and
-                charity.
-              </p>
-              <Button
-                onClick={proceedOrderHandler}
-                variant={"contained"}
-                fullWidth
-                className="order-btn"
-              >
-                Place order
-              </Button>
+              {isStore ? (
+                <p className="basket-store-note">
+                  You are logged in as the store. Log in with a customer account
+                  to place orders.
+                </p>
+              ) : (
+                <>
+                  <p className="basket-mission">
+                    The profit from this order goes to eco events, eco partners
+                    and charity.
+                  </p>
+                  <Button
+                    onClick={proceedOrderHandler}
+                    variant={"contained"}
+                    fullWidth
+                    className="order-btn"
+                  >
+                    Place order
+                  </Button>
+                </>
+              )}
             </Box>
           ) : (
             ""
