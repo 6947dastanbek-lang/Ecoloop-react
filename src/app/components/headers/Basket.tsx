@@ -172,6 +172,10 @@ export default function Basket(props: BasketProps) {
                 <span>Total</span>
                 <span>{formatPrice(totalPrice)}</span>
               </div>
+              <p className="basket-mission">
+                The profit from this order goes to eco events, eco partners and
+                charity.
+              </p>
               <Button
                 onClick={proceedOrderHandler}
                 variant={"contained"}

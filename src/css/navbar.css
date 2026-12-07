@@ -330,6 +330,12 @@
   font-size: 13px;
   color: var(--moss);
 }
+.basket-mission {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink_faint);
+}
 .order-btn.MuiButton-root {
   padding: 11px;
   font-size: 15px;
