@@ -18,7 +18,8 @@ export default function Footer() {
             </Link>
             <Box className={"foot-desc-txt"}>
               One Seoul store for eco-friendly, recycled and
-              upcycled goods plus small furniture. We keep useful things in use for longer.
+              upcycled goods plus small furniture. Our profit pays for eco
+              events, global eco partners and charity donations.
             </Box>
           </Stack>
           <Stack className="footer-columns">
