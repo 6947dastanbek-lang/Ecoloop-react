@@ -3,6 +3,8 @@ import { Box, Stack } from "@mui/material";
 import Button from "@mui/material/Button";
 import TabPanel from "@mui/lab/TabPanel";
 import OrderHead from "./OrderHead";
+import OrdersEmpty from "./OrdersEmpty";
+import ReceiptLongOutlinedIcon from "@mui/icons-material/ReceiptLongOutlined";
 
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
@@ -167,10 +169,12 @@ export default function PausedOrders(props: PausedOrdersProps) {
 
         {!pausedOrders ||
           (pausedOrders.length == 0 && (
-            <Box className="no-data">
-              No unpaid orders. Orders you place from the basket wait here until
-              you pay.
-            </Box>
+            <OrdersEmpty
+              icon={<ReceiptLongOutlinedIcon />}
+              title="No orders yet"
+              text="Orders you place from the basket wait here until you pay."
+              showShopLink
+            />
           ))}
       </Stack>
     </TabPanel>

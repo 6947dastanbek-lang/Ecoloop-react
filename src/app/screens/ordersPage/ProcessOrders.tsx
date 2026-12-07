@@ -3,6 +3,8 @@ import { Box, Stack } from "@mui/material";
 import Button from "@mui/material/Button";
 import TabPanel from "@mui/lab/TabPanel";
 import OrderHead from "./OrderHead";
+import OrdersEmpty from "./OrdersEmpty";
+import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
 import moment from "moment";
 
 import { useSelector } from "react-redux";
@@ -128,10 +130,11 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
 
         {!processOrders ||
           (processOrders.length == 0 && (
-            <Box className="no-data">
-              Nothing on the way. Paid orders show here until you confirm
-              delivery.
-            </Box>
+            <OrdersEmpty
+              icon={<LocalShippingOutlinedIcon />}
+              title="Nothing on the way"
+              text="Paid orders show here until you confirm they arrived."
+            />
           ))}
       </Stack>
     </TabPanel>

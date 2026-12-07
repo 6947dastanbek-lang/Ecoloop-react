@@ -2,6 +2,8 @@ import React from "react";
 import { Box, Stack } from "@mui/material";
 import TabPanel from "@mui/lab/TabPanel";
 import OrderHead from "./OrderHead";
+import OrdersEmpty from "./OrdersEmpty";
+import TaskAltOutlinedIcon from "@mui/icons-material/TaskAltOutlined";
 
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
@@ -77,7 +79,11 @@ export default function FinishedOrders() {
 
         {!finishedOrders ||
           (finishedOrders.length == 0 && (
-            <Box className="no-data">No finished orders yet.</Box>
+            <OrdersEmpty
+              icon={<TaskAltOutlinedIcon />}
+              title="No delivered orders yet"
+              text="Every delivered order helps fund eco projects. They will be listed here."
+            />
           ))}
       </Stack>
     </TabPanel>
