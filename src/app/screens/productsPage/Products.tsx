@@ -12,6 +12,7 @@ import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 import { useDispatch, useSelector } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
 import { createSelector } from "reselect";
@@ -252,7 +253,18 @@ export default function Products(props: ProductsProps) {
                 );
               })
             ) : (
-              <Box className="no-data">Products are not available!</Box>
+              // ECOLOOP: bo'sh holat — markazda, ikonka bilan
+              <Box className="empty-state">
+                <span className="empty-state-icon">
+                  <Inventory2OutlinedIcon />
+                </span>
+                <strong>No products here yet</strong>
+                <span>
+                  {productSearch.search
+                    ? `Nothing matches "${productSearch.search}". Try another word or category.`
+                    : "Try another category, or come back soon for new arrivals."}
+                </span>
+              </Box>
             )}
           </Stack>
           {/* PAGINATION */}
