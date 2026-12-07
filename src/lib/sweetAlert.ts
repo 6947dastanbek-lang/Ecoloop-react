@@ -65,6 +65,45 @@ export const sweetConfirm = async (
   return result.isConfirmed;
 };
 
+// ECOLOOP: to'lovdan keyingi rahmat oynasi — foyda qayerga ketishi va +1 eco ball
+const profitShares = [
+  { label: "Eco events", share: 50, kind: "events" },
+  { label: "Global eco partners", share: 30, kind: "partners" },
+  { label: "Charity", share: 20, kind: "charity" },
+];
+
+export const sweetThankYou = async (orderTotal: string) => {
+  const bar = profitShares
+    .map((s) => `<span class="ty-bar_${s.kind}" style="flex:${s.share}"></span>`)
+    .join("");
+  const rows = profitShares
+    .map(
+      (s) =>
+        `<li><span class="ty-dot ty-bar_${s.kind}"></span>${s.label}<b>${s.share}%</b></li>`,
+    )
+    .join("");
+
+  await Swal.fire({
+    title: "Thank you, your order is paid",
+    html: `
+      <p class="ty-lead">We received ${orderTotal} and are packing your order now.</p>
+      <div class="ty-point"><b>+1</b><span>eco point added to your profile</span></div>
+      <p class="ty-split-title">Where the profit from this order goes</p>
+      <div class="ty-bar">${bar}</div>
+      <ul class="ty-list">${rows}</ul>
+    `,
+    confirmButtonText: "Track my order",
+    buttonsStyling: false,
+    customClass: {
+      popup: "eco-dialog eco-thanks",
+      title: "eco-dialog-title",
+      htmlContainer: "eco-dialog-text",
+      actions: "eco-dialog-actions",
+      confirmButton: "eco-btn eco-btn_primary",
+    },
+  });
+};
+
 export const sweetFailureProvider = (
   msg: string,
   show_button: boolean = false,

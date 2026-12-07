@@ -13,7 +13,11 @@ import { Product } from "../../../lib/types/product";
 import { useGlobals } from "../../hooks/useGlobals";
 import { OrderStatus } from "../../../lib/enums/order.enum";
 import OrderService from "../../services/OrderService";
-import { sweetConfirm, sweetErrorHandling } from "../../../lib/sweetAlert";
+import {
+  sweetConfirm,
+  sweetErrorHandling,
+  sweetThankYou,
+} from "../../../lib/sweetAlert";
 import { T } from "../../../lib/types/common";
 
 /** REDUX SLICE & SELECTOR **/
@@ -69,6 +73,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
         orderId,
         orderStatus: OrderStatus.PROCESS,
       };
+      const paidOrder = pausedOrders.find((ele: Order) => ele._id === orderId);
 
       const confirmation = await sweetConfirm(
         "Pay for this order?",
@@ -81,6 +86,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
         await order.updateOrder(input);
         setValue("2");
         setOrderBuilder(new Date());
+        await sweetThankYou(formatPrice(paidOrder?.orderTotal ?? 0));
       }
     } catch (err) {
       console.log(err);

@@ -308,3 +308,70 @@
   outline: 2px solid var(--moss_light);
   outline-offset: 2px;
 }
+
+/* ECOLOOP — to'lovdan keyingi rahmat oynasi */
+.swal2-popup.eco-thanks {
+  width: min(440px, calc(100vw - 32px));
+}
+.eco-thanks .ty-lead {
+  margin: 0;
+}
+.eco-thanks .ty-point {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--moss) 10%, white);
+  color: var(--ink);
+}
+.eco-thanks .ty-point b {
+  font: 700 28px/1 var(--font_display);
+  color: var(--moss);
+}
+.eco-thanks .ty-split-title {
+  margin: 22px 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.eco-thanks .ty-bar {
+  display: flex;
+  gap: 4px;
+  height: 10px;
+}
+.eco-thanks .ty-bar span {
+  border-radius: 999px;
+}
+.eco-thanks .ty-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  font-size: 14px;
+}
+.eco-thanks .ty-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+.eco-thanks .ty-list b {
+  margin-left: auto;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.eco-thanks .ty-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.eco-thanks .ty-bar_events {
+  background: var(--moss);
+}
+.eco-thanks .ty-bar_partners {
+  background: #6f9be0;
+}
+.eco-thanks .ty-bar_charity {
+  background: #e0ac4f;
+}
