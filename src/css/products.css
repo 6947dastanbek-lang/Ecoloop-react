@@ -55,10 +55,37 @@
 }
 
 /* ---------- CATEGORY TABS & SORT ---------- */
+/* ECOLOOP: chapda kategoriya ustuni, o'ngda sort + mahsulotlar */
+.shop-body {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.shop-sidebar {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sidebar-title {
+  font: 700 16px var(--font_display);
+  color: var(--ink);
+}
+.shop-sidebar .category-navigation {
+  flex-direction: column !important;
+  flex-wrap: nowrap;
+}
+.shop-sidebar .category-tab {
+  width: 100%;
+  height: 44px;
+  justify-content: flex-start;
+}
 .dishes-filter-section {
   flex-direction: row !important;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 16px;
   flex-wrap: wrap;
   padding-bottom: 20px;
@@ -121,8 +148,11 @@
   font-size: 14px;
   color: var(--ink_faint);
 }
-.dishes-filter-box > span {
-  margin-right: 6px;
+.dishes-filter-box .sort-label {
+  margin-right: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
 }
 .dishes-filter-box .order {
   height: 34px;
@@ -145,7 +175,7 @@
 /* ---------- PRODUCT GRID ---------- */
 .product-wrapper {
   display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 .shop-btn {
@@ -367,6 +397,24 @@
   }
   .single-search-big-box {
     width: 100%;
+  }
+  .shop-body {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .shop-sidebar {
+    position: static;
+  }
+  .sidebar-title {
+    display: none;
+  }
+  .shop-sidebar .category-navigation {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+  }
+  .shop-sidebar .category-tab {
+    width: auto;
+    height: 40px;
   }
   .top-text h1 {
     font-size: 36px;

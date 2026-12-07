@@ -74,7 +74,7 @@ export default function Products(props: ProductsProps) {
   const { products } = useSelector(productsRetriever);
   const [productSearch, setProductSearch] = useState<ProductInquiry>({
     page: 1,
-    limit: 8,
+    limit: 9,
     order: "createdAt",
     productCategory: ProductCategory.ECO_FRIENDLY,
     search: "",
@@ -164,132 +164,142 @@ export default function Products(props: ProductsProps) {
             </Stack>
           </Stack>
 
-          {/* CATEGORY & SORT SECTION */}
-          <Stack className="dishes-filter-section">
-            <Stack className="category-navigation" role="tablist">
-              {categories.map((category) => (
-                <button
-                  key={category}
-                  role="tab"
-                  aria-selected={productSearch.productCategory === category}
-                  className={`category-tab tab_${category} ${
-                    productSearch.productCategory === category ? "active" : ""
-                  }`}
-                  onClick={() => searchCategoryHandler(category)}
-                >
-                  {CategoryLabel[category]}
-                </button>
-              ))}
-            </Stack>
-            <Stack className="dishes-filter-box">
-              <span>Sort by</span>
-              {[
-                { key: "createdAt", label: "Newest" },
-                { key: "productPrice", label: "Price" },
-                { key: "productViews", label: "Views" },
-              ].map((ele) => (
-                <button
-                  key={ele.key}
-                  className={`order ${
-                    productSearch.order === ele.key ? "active" : ""
-                  }`}
-                  onClick={() => searchOrderHandler(ele.key)}
-                >
-                  {ele.label}
-                </button>
-              ))}
-            </Stack>
-          </Stack>
-
-          {/* PRODUCT CARDS */}
-          <Stack className="product-wrapper">
-            {products.length !== 0 ? (
-              products.map((product: Product) => {
-                const imagePath = `${serverApi}/${product.productImages[0]}`;
-                return (
-                  <Stack
-                    key={product._id}
-                    className={"product-card"}
-                    onClick={() => chooseProductHandler(product._id)}
+          {/* ECOLOOP: kategoriyalar chapda ustun, o'ngda sort + mahsulotlar */}
+          <Box className="shop-body">
+            {/* CATEGORY SIDEBAR */}
+            <aside className="shop-sidebar">
+              <span className="sidebar-title">Categories</span>
+              <Stack className="category-navigation" role="tablist">
+                {categories.map((category) => (
+                  <button
+                    key={category}
+                    role="tab"
+                    aria-selected={productSearch.productCategory === category}
+                    className={`category-tab tab_${category} ${
+                      productSearch.productCategory === category ? "active" : ""
+                    }`}
+                    onClick={() => searchCategoryHandler(category)}
                   >
-                    <div className={"product-img"}>
-                      <img src={imagePath} alt="" />
-                      <div className={"condition-tag"}>
-                        {ConditionLabel[product.productCondition]}
-                      </div>
-                      <button
-                        className={"shop-btn"}
-                        aria-label={`Add ${product.productName} to basket`}
-                        onClick={(e) => {
-                          onAdd({
-                            _id: product._id,
-                            quantity: 1,
-                            name: product.productName,
-                            price: product.productPrice,
-                            image: product.productImages[0],
-                          });
+                    {CategoryLabel[category]}
+                  </button>
+                ))}
+              </Stack>
+            </aside>
 
-                          e.stopPropagation();
-                        }}
+            <Box className="shop-main">
+              {/* SORT SECTION */}
+              <Stack className="dishes-filter-section">
+                <Stack className="dishes-filter-box">
+                  <span className="sort-label">Sort by</span>
+                  {[
+                    { key: "createdAt", label: "Newest" },
+                    { key: "productPrice", label: "Price" },
+                    { key: "productViews", label: "Views" },
+                  ].map((ele) => (
+                    <button
+                      key={ele.key}
+                      className={`order ${
+                        productSearch.order === ele.key ? "active" : ""
+                      }`}
+                      onClick={() => searchOrderHandler(ele.key)}
+                    >
+                      {ele.label}
+                    </button>
+                  ))}
+                </Stack>
+              </Stack>
+
+              {/* PRODUCT CARDS */}
+              <Stack className="product-wrapper">
+                {products.length !== 0 ? (
+                  products.map((product: Product) => {
+                    const imagePath = `${serverApi}/${product.productImages[0]}`;
+                    return (
+                      <Stack
+                        key={product._id}
+                        className={"product-card"}
+                        onClick={() => chooseProductHandler(product._id)}
                       >
-                        <AddShoppingCartIcon fontSize="small" />
-                      </button>
-                    </div>
-                    <Box className="product-body">
-                      <span className="product-title">
-                        {product.productName}
-                      </span>
-                      <div className="product-meta">
-                        <span className="product-price">
-                          {formatPrice(product.productPrice)}
-                        </span>
-                        <span className="product-views">
-                          <VisibilityOutlinedIcon />
-                          {product.productViews}
-                        </span>
-                      </div>
-                    </Box>
-                  </Stack>
-                );
-              })
-            ) : (
-              // ECOLOOP: bo'sh holat — markazda, ikonka bilan
-              <Box className="empty-state">
-                <span className="empty-state-icon">
-                  <Inventory2OutlinedIcon />
-                </span>
-                <strong>No products here yet</strong>
-                <span>
-                  {productSearch.search
-                    ? `Nothing matches "${productSearch.search}". Try another word or category.`
-                    : "Try another category, or come back soon for new arrivals."}
-                </span>
-              </Box>
-            )}
-          </Stack>
-          {/* PAGINATION */}
-          <Stack className="pagination-section">
-            <Pagination
-              // ECOLOOP: limitdan kam mahsulot kelsa keyingi sahifa yo'q — bo'sh sahifa ko'rsatilmaydi
-              count={
-                products.length === productSearch.limit
-                  ? productSearch.page + 1
-                  : productSearch.page
-              }
-              page={productSearch.page}
-              renderItem={(item) => (
-                <PaginationItem
-                  components={{
-                    previous: ArrowBackIcon,
-                    next: ArrowForwardIcon,
-                  }}
-                  {...item}
-                  color="primary"
+                        <div className={"product-img"}>
+                          <img src={imagePath} alt="" />
+                          <div className={"condition-tag"}>
+                            {ConditionLabel[product.productCondition]}
+                          </div>
+                          <button
+                            className={"shop-btn"}
+                            aria-label={`Add ${product.productName} to basket`}
+                            onClick={(e) => {
+                              onAdd({
+                                _id: product._id,
+                                quantity: 1,
+                                name: product.productName,
+                                price: product.productPrice,
+                                image: product.productImages[0],
+                              });
+
+                              e.stopPropagation();
+                            }}
+                          >
+                            <AddShoppingCartIcon fontSize="small" />
+                          </button>
+                        </div>
+                        <Box className="product-body">
+                          <span className="product-title">
+                            {product.productName}
+                          </span>
+                          <div className="product-meta">
+                            <span className="product-price">
+                              {formatPrice(product.productPrice)}
+                            </span>
+                            <span className="product-views">
+                              <VisibilityOutlinedIcon />
+                              {product.productViews}
+                            </span>
+                          </div>
+                        </Box>
+                      </Stack>
+                    );
+                  })
+                ) : (
+                  // ECOLOOP: bo'sh holat — markazda, ikonka bilan
+                  <Box className="empty-state">
+                    <span className="empty-state-icon">
+                      <Inventory2OutlinedIcon />
+                    </span>
+                    <strong>No products here yet</strong>
+                    <span>
+                      {productSearch.search
+                        ? `Nothing matches "${productSearch.search}". Try another word or category.`
+                        : "Try another category, or come back soon for new arrivals."}
+                    </span>
+                  </Box>
+                )}
+              </Stack>
+              {/* PAGINATION */}
+              <Stack className="pagination-section">
+                <Pagination
+                  // ECOLOOP: limitdan kam mahsulot kelsa keyingi sahifa yo'q — bo'sh sahifa ko'rsatilmaydi
+                  count={
+                    products.length === productSearch.limit
+                      ? productSearch.page + 1
+                      : productSearch.page
+                  }
+                  page={productSearch.page}
+                  renderItem={(item) => (
+                    <PaginationItem
+                      components={{
+                        previous: ArrowBackIcon,
+                        next: ArrowForwardIcon,
+                      }}
+                      {...item}
+                      color="primary"
+                    />
+                  )}
+                  onChange={paginationHandler}
                 />
-              )}
-              onChange={paginationHandler}
-            />
-          </Stack>
+              </Stack>
+            </Box>
+          </Box>
         </Container>
       </div>
       {/* MAKERS SECTION */}
