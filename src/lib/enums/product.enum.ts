@@ -16,3 +16,10 @@ export enum ProductCategory {
   FERTILIZER = "FERTILIZER",
   FARM_TECH = "FARM_TECH",
 }
+
+// ECOLOOP: mahsulot qanday o'lchab sotiladi — litr, kilogramm yoki to'plam
+export enum ProductUnit {
+  LITER = "LITER",
+  KG = "KG",
+  SET = "SET",
+}

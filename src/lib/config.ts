@@ -24,3 +24,22 @@ export const ConditionLabel: Record<string, string> = {
   LIKE_NEW: "Like new",
   USED: "Used",
 };
+
+// ECOLOOP: birliklar — litr va kg kamida 10 tadan, 10 qadam bilan; to'plam 1 tadan
+export const UnitLabel: Record<string, string> = {
+  LITER: "L",
+  KG: "kg",
+  SET: "pc",
+};
+
+export const unitRules = (unit?: string) =>
+  unit === "LITER" || unit === "KG"
+    ? { min: 10, step: 10, label: UnitLabel[unit] }
+    : { min: 1, step: 1, label: unit === "SET" ? "pc" : "" };
+
+export const formatQty = (quantity: number, unit?: string): string => {
+  const { label } = unitRules(unit);
+  return label
+    ? `${quantity.toLocaleString("ko-KR")} ${label}`
+    : String(quantity);
+};

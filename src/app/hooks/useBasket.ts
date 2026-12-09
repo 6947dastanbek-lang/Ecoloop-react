@@ -2,7 +2,11 @@ import { useState } from "react";
 import { CartItem } from "../../lib/types/search";
 import { useGlobals } from "./useGlobals";
 import { MemberType } from "../../lib/enums/member.enum";
-import { Messages } from "../../lib/config";
+import { Messages, unitRules } from "../../lib/config";
+
+// ECOLOOP: savatdagi qator = mahsulot + tanlangan to'plam
+const isSame = (a: CartItem, b: CartItem) =>
+  a._id === b._id && (a.option ?? "") === (b.option ?? "");
 import { sweetErrorHandling } from "../../lib/sweetAlert";
 
 // (DEFINE)] Savatchaning barcha biznes mantig'ini boshqaruvchi useBasket custom hook
@@ -19,14 +23,13 @@ const useBasket = () => {
       sweetErrorHandling(new Error(Messages.error6)).then();
       return;
     }
-    const exist: any = cartItems.find(
-      (item: CartItem) => item._id === input._id,
-    );
+    // ECOLOOP: bir mahsulotning har xil to'plami alohida qator bo'ladi; miqdor input.quantity qadar qo'shiladi
+    const exist: any = cartItems.find((item: CartItem) => isSame(item, input));
 
     if (exist) {
       const cartUpdate = cartItems.map((item: CartItem) =>
-        item._id === input._id
-          ? { ...exist, quantity: exist.quantity + 1 }
+        isSame(item, input)
+          ? { ...exist, quantity: exist.quantity + input.quantity }
           : item,
       );
       setCartItems(cartUpdate);
@@ -39,21 +42,18 @@ const useBasket = () => {
   };
 
   const onRemove = (input: CartItem) => {
-    const exist: any = cartItems.find(
-      (item: CartItem) => item._id === input._id,
-    );
+    const exist: any = cartItems.find((item: CartItem) => isSame(item, input));
+    const { min, step } = unitRules(exist.unit);
 
-    if (exist.quantity === 1) {
+    if (exist.quantity - step < min) {
       const cartUpdate = cartItems.filter(
-        (item: CartItem) => item._id !== input._id,
+        (item: CartItem) => !isSame(item, input),
       );
       setCartItems(cartUpdate);
       localStorage.setItem("cartData", JSON.stringify(cartUpdate));
     } else {
       const cartUpdate = cartItems.map((item: CartItem) =>
-        item._id === input._id
-          ? { ...exist, quantity: exist.quantity - 1 }
-          : item,
+        isSame(item, input) ? { ...exist, quantity: exist.quantity - step } : item,
       );
       setCartItems(cartUpdate);
       localStorage.setItem("cartData", JSON.stringify(cartUpdate));
@@ -62,7 +62,7 @@ const useBasket = () => {
 
   const onDelete = (input: CartItem) => {
     const cartUpdate = cartItems.filter(
-      (item: CartItem) => item._id !== input._id,
+      (item: CartItem) => !isSame(item, input),
     );
     setCartItems(cartUpdate);
     localStorage.setItem("cartData", JSON.stringify(cartUpdate));

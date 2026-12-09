@@ -5,6 +5,7 @@ import { Product } from "./product";
 export interface OrderItemInput {
   itemQuantity: number;
   itemPrice: number;
+  itemOption?: string;
   productId: string;
   orderId?: string;
 }
@@ -13,6 +14,7 @@ export interface OrderItem {
   _id: string;
   itemQuantity: number;
   itemPrice: number;
+  itemOption?: string;
   orderId: string;
   productId: string;
   createdAt: Date;

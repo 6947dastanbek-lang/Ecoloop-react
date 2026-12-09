@@ -22,6 +22,7 @@ class OrderService {
         return {
           itemQuantity: cartItem.quantity,
           itemPrice: cartItem.price,
+          itemOption: cartItem.option,
           productId: cartItem._id,
         };
       });

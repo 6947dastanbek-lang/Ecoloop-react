@@ -12,14 +12,15 @@ interface OrderHeadProps {
 
 export default function OrderHead(props: OrderHeadProps) {
   const { order, step } = props;
-  const count = order.orderItems?.reduce((a, c) => a + c.itemQuantity, 0) ?? 0;
+  // ECOLOOP: litr/kg miqdorlarni emas, mahsulot qatorlarini sanaymiz
+  const count = order.orderItems?.length ?? 0;
 
   return (
     <div className="order-head">
       <div className="order-head-info">
         <strong>{moment(order.createdAt).format("MMMM D, YYYY")}</strong>
         <span>
-          {count} {count === 1 ? "item" : "items"}
+          {count} {count === 1 ? "product" : "products"}
         </span>
       </div>
       <ol className="order-steps" aria-label="Order status">

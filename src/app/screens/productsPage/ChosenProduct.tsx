@@ -24,7 +24,9 @@ import {
   CategoryLabel,
   ConditionLabel,
   formatPrice,
+  formatQty,
   serverApi,
+  unitRules,
 } from "../../../lib/config";
 import { CartItem } from "../../../lib/types/search";
 import LoopMark from "../../components/loop";
@@ -71,7 +73,33 @@ export default function ChosenProduct(props: ChosenProductProps) {
       .catch((err) => console.log(err));
   }, []);
 
+  // ECOLOOP: miqdor va to'plam tanlash
+  const [quantity, setQuantity] = useState<number>(1);
+  const [quantityText, setQuantityText] = useState<string>("1");
+  const [packageIndex, setPackageIndex] = useState<number>(0);
+  const unit = unitRules(chosenProduct?.productUnit);
+  const maxQuantity = Math.max(chosenProduct?.productLeftCount ?? 0, unit.min);
+
+  useEffect(() => {
+    setQuantity(unit.min);
+    setQuantityText(String(unit.min));
+    setPackageIndex(0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chosenProduct?._id]);
+
+  const changeQuantity = (value: number) => {
+    const next = Math.min(Math.max(value, unit.min), maxQuantity);
+    setQuantity(next);
+    setQuantityText(String(next));
+  };
+
   if (!chosenProduct) return null;
+  const packages = chosenProduct.productPackages ?? [];
+  const chosenPackage = packages[packageIndex];
+  const unitPrice = chosenPackage
+    ? chosenPackage.price
+    : chosenProduct.productPrice;
+  const quantityLabel = chosenPackage ? "Sets" : "Quantity";
   return (
     <div className={"chosen-product"}>
       <Container className={"product-container"}>
@@ -133,7 +161,12 @@ export default function ChosenProduct(props: ChosenProductProps) {
               </Box>
               <h1 className={"product-name"}>{chosenProduct?.productName}</h1>
               <div className={"product-price"}>
-                {formatPrice(chosenProduct?.productPrice)}
+                {formatPrice(unitPrice)}
+                <span className="price-unit">
+                  {chosenPackage
+                    ? ` / ${chosenPackage.size.toLowerCase()} set`
+                    : ` / ${unit.label}`}
+                </span>
               </div>
               <p className={"product-desc"}>
                 {chosenProduct?.productDesc
@@ -143,7 +176,14 @@ export default function ChosenProduct(props: ChosenProductProps) {
               <dl className="product-facts">
                 <div>
                   <dt>In stock</dt>
-                  <dd>{chosenProduct.productLeftCount}</dd>
+                  <dd>
+                    {chosenPackage
+                      ? `${chosenProduct.productLeftCount} sets`
+                      : formatQty(
+                          chosenProduct.productLeftCount,
+                          chosenProduct.productUnit,
+                        )}
+                  </dd>
                 </div>
                 <div>
                   <dt>Views</dt>
@@ -161,15 +201,102 @@ export default function ChosenProduct(props: ChosenProductProps) {
                   eco partners and charity.
                 </span>
               </p>
+              {/* ECOLOOP: to'plam o'lchami (texnika) */}
+              {packages.length > 0 && (
+                <fieldset className="package-picker">
+                  <legend>Choose a size</legend>
+                  {packages.map((pkg, index) => (
+                    <label
+                      key={pkg.size}
+                      className={index === packageIndex ? "selected" : ""}
+                    >
+                      <input
+                        type="radio"
+                        name="package"
+                        checked={index === packageIndex}
+                        onChange={() => setPackageIndex(index)}
+                      />
+                      <span className="package-size">{pkg.size}</span>
+                      <span className="package-label">{pkg.label}</span>
+                      <span className="package-price">
+                        {formatPrice(pkg.price)}
+                      </span>
+                    </label>
+                  ))}
+                </fieldset>
+              )}
+
+              {/* ECOLOOP: miqdor — litr/kg kamida 10, 10 qadam bilan */}
+              <div className="qty-picker">
+                <span className="qty-title">{quantityLabel}</span>
+                <div className="qty-stepper">
+                  <button
+                    type="button"
+                    aria-label="Decrease quantity"
+                    disabled={quantity <= unit.min}
+                    onClick={() => changeQuantity(quantity - unit.step)}
+                  >
+                    −
+                  </button>
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    aria-label={quantityLabel}
+                    min={unit.min}
+                    max={maxQuantity}
+                    step={unit.step}
+                    value={quantityText}
+                    onChange={(e) => setQuantityText(e.target.value)}
+                    onBlur={() =>
+                      changeQuantity(Math.round(Number(quantityText) || 0))
+                    }
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter")
+                        changeQuantity(Math.round(Number(quantityText) || 0));
+                    }}
+                  />
+                  <span className="qty-unit">
+                    {chosenPackage ? "sets" : unit.label}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Increase quantity"
+                    disabled={quantity >= maxQuantity}
+                    onClick={() => changeQuantity(quantity + unit.step)}
+                  >
+                    +
+                  </button>
+                </div>
+                <span className="qty-hint">
+                  {chosenPackage
+                    ? "From 1 set"
+                    : `Minimum ${formatQty(unit.min, chosenProduct.productUnit)}`}
+                </span>
+              </div>
+
+              <div className="order-total">
+                <span>
+                  {chosenPackage
+                    ? `${quantity} ${chosenPackage.size.toLowerCase()} ${quantity === 1 ? "set" : "sets"} (${chosenPackage.label} each)`
+                    : formatQty(quantity, chosenProduct.productUnit)}{" "}
+                  × {formatPrice(unitPrice)}
+                </span>
+                <strong>{formatPrice(quantity * unitPrice)}</strong>
+              </div>
+
               <div className={"button-box"}>
                 <Button
                   onClick={(e) => {
                     onAdd({
                       _id: chosenProduct._id,
-                      quantity: 1,
+                      quantity: quantity,
                       name: chosenProduct.productName,
-                      price: chosenProduct.productPrice,
+                      price: unitPrice,
                       image: chosenProduct.productImages[0],
+                      unit: chosenProduct.productUnit,
+                      option: chosenPackage
+                        ? `${chosenPackage.size} · ${chosenPackage.label}`
+                        : undefined,
                     });
 
                     e.stopPropagation();

@@ -376,6 +376,149 @@
   flex-shrink: 0;
   margin-top: 1px;
 }
+/* ECOLOOP: birlik narxi, to'plam va miqdor tanlash */
+.chosen-product-info .price-unit {
+  margin-left: 4px;
+  font: 500 17px var(--font_body, inherit);
+  color: var(--ink_faint);
+}
+.package-picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 0;
+  border: none;
+}
+.package-picker legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-weight: 600;
+  font-size: 15px;
+}
+.package-picker label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius_m);
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.package-picker label:hover {
+  border-color: var(--ink_faint);
+}
+.package-picker label.selected {
+  border-color: var(--moss);
+  box-shadow: 0 0 0 1px var(--moss);
+}
+.package-picker label:focus-within {
+  outline: 2px solid var(--moss);
+  outline-offset: 2px;
+}
+.package-picker input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.package-size {
+  font-weight: 700;
+  font-size: 15px;
+}
+.package-label {
+  font-size: 13px;
+  color: var(--ink_soft);
+}
+.package-price {
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.qty-picker {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 6px;
+  margin-bottom: 16px;
+}
+.qty-title {
+  font-weight: 600;
+  font-size: 15px;
+}
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.qty-stepper button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+  font-size: 20px;
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 999px;
+}
+.qty-stepper button:disabled {
+  color: var(--line);
+  cursor: default;
+}
+.qty-stepper input {
+  width: 6ch;
+  border: none;
+  background: none;
+  text-align: center;
+  font: 700 17px var(--font_body, inherit);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  -moz-appearance: textfield;
+}
+.qty-stepper input::-webkit-outer-spin-button,
+.qty-stepper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.qty-stepper input:focus-visible {
+  outline: none;
+}
+.qty-stepper:focus-within {
+  border-color: var(--moss);
+}
+.qty-unit {
+  margin: 0 4px 0 0;
+  font-weight: 600;
+  color: var(--ink_soft);
+}
+.qty-hint {
+  grid-column: 2;
+  font-size: 13px;
+  color: var(--ink_faint);
+}
+.order-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.order-total span {
+  font-size: 14px;
+  color: var(--ink_soft);
+}
+.order-total strong {
+  font: 700 26px var(--font_display);
+}
 .button-box .MuiButton-root {
   padding: 14px;
   font-size: 16px;

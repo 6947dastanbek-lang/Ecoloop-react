@@ -9,7 +9,7 @@ import ReceiptLongOutlinedIcon from "@mui/icons-material/ReceiptLongOutlined";
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
 import { retrievePausedOrders } from "./selector";
-import { formatPrice, Messages, serverApi } from "../../../lib/config";
+import { formatPrice, formatQty, Messages, serverApi } from "../../../lib/config";
 import { Order, OrderItem, OrderUpdateInput } from "../../../lib/types/order";
 import { Product } from "../../../lib/types/product";
 import { useGlobals } from "../../hooks/useGlobals";
@@ -115,10 +115,16 @@ export default function PausedOrders(props: PausedOrdersProps) {
                         className={"order-product-img"}
                         alt=""
                       />
-                      <p className={"title-product"}>{product.productName}</p>
+                      <p className={"title-product"}>
+                        {product.productName}
+                        {item.itemOption && (
+                          <span className="order-option">{item.itemOption}</span>
+                        )}
+                      </p>
                       <Box className={"price-box"}>
                         <span className="unit">
-                          {formatPrice(item.itemPrice)} × {item.itemQuantity}
+                          {formatQty(item.itemQuantity, product.productUnit)} ×{" "}
+                          {formatPrice(item.itemPrice)}
                         </span>
                         <span className="line-total">
                           {formatPrice(item.itemQuantity * item.itemPrice)}

@@ -169,6 +169,17 @@
   font: 700 18px var(--font_display);
   font-variant-numeric: tabular-nums;
 }
+/* ECOLOOP: birlik narxi va minimal buyurtma */
+.product-card .product-min {
+  margin-top: -4px;
+  font-size: 13px;
+  color: var(--ink_faint);
+}
+.product-card .price-from,
+.product-card .price-unit {
+  font: 500 13px var(--font_body, inherit);
+  color: var(--ink_faint);
+}
 .product-card .product-views {
   display: inline-flex;
   align-items: center;

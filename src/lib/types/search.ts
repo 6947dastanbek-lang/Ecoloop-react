@@ -5,4 +5,6 @@ export interface CartItem {
   name: string;
   price: number;
   image: string;
+  unit?: string; // ECOLOOP: LITER | KG | SET
+  option?: string; // ECOLOOP: tanlangan to'plam, masalan "Medium · 5 towers"
 }

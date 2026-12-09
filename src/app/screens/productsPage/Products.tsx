@@ -25,7 +25,9 @@ import {
   CategoryLabel,
   ConditionLabel,
   formatPrice,
+  formatQty,
   serverApi,
+  unitRules,
 } from "../../../lib/config";
 import { useHistory } from "react-router-dom";
 import { CartItem } from "../../../lib/types/search";
@@ -227,6 +229,9 @@ export default function Products(props: ProductsProps) {
                 {products.length !== 0 ? (
                   products.map((product: Product) => {
                     const imagePath = `${serverApi}/${product.productImages[0]}`;
+                    // ECOLOOP: to'plamli texnika — eng kichik to'plam; litr/kg — 1 birlik narxi
+                    const firstPackage = product.productPackages?.[0];
+                    const unit = unitRules(product.productUnit);
                     return (
                       <Stack
                         key={product._id}
@@ -244,10 +249,16 @@ export default function Products(props: ProductsProps) {
                             onClick={(e) => {
                               onAdd({
                                 _id: product._id,
-                                quantity: 1,
+                                quantity: unit.min,
                                 name: product.productName,
-                                price: product.productPrice,
+                                price: firstPackage
+                                  ? firstPackage.price
+                                  : product.productPrice,
                                 image: product.productImages[0],
+                                unit: product.productUnit,
+                                option: firstPackage
+                                  ? `${firstPackage.size} · ${firstPackage.label}`
+                                  : undefined,
                               });
 
                               e.stopPropagation();
@@ -260,9 +271,29 @@ export default function Products(props: ProductsProps) {
                           <span className="product-title">
                             {product.productName}
                           </span>
+                          <span className="product-min">
+                            {firstPackage
+                              ? `${product.productPackages?.length} sizes: ${product.productPackages
+                                  ?.map((pkg) => pkg.size)
+                                  .join(", ")}`
+                              : `Min order ${formatQty(unit.min, product.productUnit)}`}
+                          </span>
                           <div className="product-meta">
                             <span className="product-price">
-                              {formatPrice(product.productPrice)}
+                              {firstPackage && (
+                                <span className="price-from">from </span>
+                              )}
+                              {formatPrice(
+                                firstPackage
+                                  ? firstPackage.price
+                                  : product.productPrice,
+                              )}
+                              {!firstPackage && unit.label && (
+                                <span className="price-unit">
+                                  {" "}
+                                  / {unit.label}
+                                </span>
+                              )}
                             </span>
                             <span className="product-views">
                               <VisibilityOutlinedIcon />

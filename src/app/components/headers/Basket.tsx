@@ -7,7 +7,12 @@ import CloseIcon from "@mui/icons-material/Close";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import { useHistory } from "react-router-dom";
 import { CartItem } from "../../../lib/types/search";
-import { formatPrice, serverApi } from "../../../lib/config";
+import {
+  formatPrice,
+  formatQty,
+  serverApi,
+  unitRules,
+} from "../../../lib/config";
 import { useGlobals } from "../../hooks/useGlobals";
 import OrderService from "../../services/OrderService";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
@@ -117,12 +122,20 @@ export default function Basket(props: BasketProps) {
               {cartItems.map((item: CartItem) => {
                 const imagePath = `${serverApi}/${item.image}`;
                 return (
-                  <Box className={"basket-info-box"} key={item._id}>
+                  <Box
+                    className={"basket-info-box"}
+                    key={`${item._id}-${item.option ?? ""}`}
+                  >
                     <img src={imagePath} className={"product-img"} alt="" />
                     <div className="basket-item-text">
                       <span className={"product-name"}>{item.name}</span>
+                      {item.option && (
+                        <span className="basket-option">{item.option}</span>
+                      )}
                       <p className={"product-price"}>
-                        {formatPrice(item.price)} × {item.quantity}
+                        {formatQty(item.quantity, item.unit)} ×{" "}
+                        {formatPrice(item.price)} ={" "}
+                        <strong>{formatPrice(item.quantity * item.price)}</strong>
                       </p>
                     </div>
                     <div className="col-2">
@@ -133,9 +146,13 @@ export default function Basket(props: BasketProps) {
                       >
                         −
                       </button>
-                      <span className="qty">{item.quantity}</span>
+                      <span className="qty">
+                        {formatQty(item.quantity, item.unit)}
+                      </span>
                       <button
-                        onClick={() => onAdd(item)}
+                        onClick={() =>
+                          onAdd({ ...item, quantity: unitRules(item.unit).step })
+                        }
                         className="add"
                         aria-label="Increase quantity"
                       >
