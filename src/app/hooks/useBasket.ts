@@ -3,11 +3,11 @@ import { CartItem } from "../../lib/types/search";
 import { useGlobals } from "./useGlobals";
 import { MemberType } from "../../lib/enums/member.enum";
 import { Messages, unitRules } from "../../lib/config";
+import { sweetErrorHandling } from "../../lib/sweetAlert";
 
 // ECOLOOP: savatdagi qator = mahsulot + tanlangan to'plam
 const isSame = (a: CartItem, b: CartItem) =>
   a._id === b._id && (a.option ?? "") === (b.option ?? "");
-import { sweetErrorHandling } from "../../lib/sweetAlert";
 
 // (DEFINE)] Savatchaning barcha biznes mantig'ini boshqaruvchi useBasket custom hook
 const useBasket = () => {

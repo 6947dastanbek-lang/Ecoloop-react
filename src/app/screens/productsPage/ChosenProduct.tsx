@@ -5,10 +5,8 @@ import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import StorefrontOutlinedIcon from "@mui/icons-material/StorefrontOutlined";
 import Button from "@mui/material/Button";
 import "swiper/css";
-import "swiper/css/free-mode";
 import "swiper/css/navigation";
-import "swiper/css/thumbs";
-import SwiperClass, { FreeMode, Navigation, Thumbs } from "swiper";
+import SwiperClass, { Navigation } from "swiper";
 import { useDispatch, useSelector } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
 import { setStore, setChosenProduct } from "./slice";
@@ -56,8 +54,9 @@ export default function ChosenProduct(props: ChosenProductProps) {
   const { setStore, setChosenProduct } = actionDispatch(useDispatch());
   const { chosenProduct } = useSelector(chosenProductRetriever);
   const { store } = useSelector(storeRetriever);
-  // ECOLOOP: pastdagi kichik rasmlar (thumbnail) katta slayderni boshqaradi
-  const [thumbsSwiper, setThumbsSwiper] = useState<SwiperClass | null>(null);
+  // ECOLOOP: pastdagi kichik rasmlar (thumbnail) bosilganda katta slayder o'sha rasmga o'tadi
+  const [mainSwiper, setMainSwiper] = useState<SwiperClass | null>(null);
+  const [activeImage, setActiveImage] = useState<number>(0);
 
   useEffect(() => {
     const product = new ProductService();
@@ -109,13 +108,15 @@ export default function ChosenProduct(props: ChosenProductProps) {
         <Stack className="product-layout">
           <Stack className={"chosen-product-slider"}>
             <Swiper
+              key={chosenProduct._id}
               spaceBetween={10}
               navigation={chosenProduct.productImages.length > 1}
-              thumbs={{
-                swiper:
-                  thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null,
+              onSwiper={(swiper) => {
+                setMainSwiper(swiper);
+                setActiveImage(0);
               }}
-              modules={[FreeMode, Navigation, Thumbs]}
+              onSlideChange={(swiper) => setActiveImage(swiper.activeIndex)}
+              modules={[Navigation]}
               className="swiper-area"
             >
               {chosenProduct?.productImages.map((ele: string, index: number) => {
@@ -128,25 +129,24 @@ export default function ChosenProduct(props: ChosenProductProps) {
               })}
             </Swiper>
             {chosenProduct.productImages.length > 1 && (
-              <Swiper
-                onSwiper={setThumbsSwiper}
-                spaceBetween={10}
-                slidesPerView={4}
-                freeMode={true}
-                watchSlidesProgress={true}
-                modules={[FreeMode, Navigation, Thumbs]}
-                className="thumbs-area"
-              >
+              <div className="thumbs-area">
                 {chosenProduct.productImages.map((ele: string, index: number) => (
-                  <SwiperSlide key={index}>
+                  <button
+                    key={index}
+                    type="button"
+                    className={`thumb-btn${index === activeImage ? " active" : ""}`}
+                    aria-label={`Show photo ${index + 1}`}
+                    aria-current={index === activeImage}
+                    onClick={() => mainSwiper?.slideTo(index)}
+                  >
                     <img
                       className="thumb-image"
                       src={`${serverApi}/${ele}`}
-                      alt={`${chosenProduct.productName} ${index + 1}`}
+                      alt=""
                     />
-                  </SwiperSlide>
+                  </button>
                 ))}
-              </Swiper>
+              </div>
             )}
           </Stack>
           <Stack className={"chosen-product-info"}>
