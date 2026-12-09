@@ -142,33 +142,37 @@ export default function HomeNavbar(props: HomeNavbarProps) {
         <Stack className={"header-frame"}>
           <Stack className={"detail"}>
             <Box className={"head-main-txt"}>
-              Shop here. The profit goes back to the planet.
+              Wholesale from our farm. 30% goes back to the planet.
             </Box>
             <Box className={"wel-txt"}>
-              Eco-friendly, recycled and upcycled goods plus small furniture
-              from one Seoul store. Our profit pays for clean-ups and tree
-              planting, supports eco partners around the world and goes to
-              environmental charities.
+              EcoLoop runs two companies. Eco Agro Farm sells milk, silage and
+              organic fertilizer in bulk, and Eco Tech equips farms with
+              vertical towers, sensors and drip irrigation. 30% of all revenue
+              goes to eco development.
             </Box>
             {/* ECOLOOP: foyda qayerga ketishini ko'rsatadigan chiziq */}
             <Box className={"profit-split"}>
               <span className={"profit-split-title"}>
-                Where every ₩10,000 of profit goes
+                Where every ₩100,000 you spend goes
               </span>
               <div className={"profit-bar"} aria-hidden="true">
-                <span className={"profit-events"} style={{ flex: 5 }} />
-                <span className={"profit-partners"} style={{ flex: 3 }} />
-                <span className={"profit-charity"} style={{ flex: 2 }} />
+                <span className={"profit-business"} style={{ flex: 70 }} />
+                <span className={"profit-events"} style={{ flex: 15 }} />
+                <span className={"profit-partners"} style={{ flex: 9 }} />
+                <span className={"profit-charity"} style={{ flex: 6 }} />
               </div>
               <ul className={"profit-legend"}>
+                <li className={"profit-business"}>
+                  <b>₩70,000</b> runs the farm and the lab
+                </li>
                 <li className={"profit-events"}>
-                  <b>₩5,000</b> eco events worldwide
+                  <b>₩15,000</b> tree planting and clean-ups
                 </li>
                 <li className={"profit-partners"}>
-                  <b>₩3,000</b> global eco partners
+                  <b>₩9,000</b> farm days for kids
                 </li>
                 <li className={"profit-charity"}>
-                  <b>₩2,000</b> charity donations
+                  <b>₩6,000</b> donation fund
                 </li>
               </ul>
             </Box>
@@ -196,7 +200,7 @@ export default function HomeNavbar(props: HomeNavbarProps) {
               animated
             />
             <ul className={"loop-legend"}>
-              <li className="chip chip_DAIRY">Dairy</li>
+              <li className="chip chip_DAIRY">Milk &amp; dairy</li>
               <li className="chip chip_FEED">Silage & feed</li>
               <li className="chip chip_FERTILIZER">Organic fertilizer</li>
               <li className="chip chip_FARM_TECH">Farm tech</li>

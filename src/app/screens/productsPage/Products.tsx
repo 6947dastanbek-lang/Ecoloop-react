@@ -39,27 +39,27 @@ const productsRetriever = createSelector(retrieveProducts, (products) => ({
 interface ProductsProps {
   onAdd: (item: CartItem) => void;
 }
-// ECOLOOP: Burak dagi "Family Brands" o'rniga hamkor ustaxonalar
+// ECOLOOP: Burak dagi "Family Brands" o'rniga EcoLoop ning ishlab chiqarish bo'limlari
 const makers = [
   {
-    name: "Seongsu Upcycle Lab",
-    note: "Bags and planters from old tires and banners",
-    category: ProductCategory.FARM_TECH,
-  },
-  {
-    name: "Mangwon Refill Station",
-    note: "Soap, shampoo bars and kitchen refills",
+    name: "Eco Agro Farm · Dairy",
+    note: "240 Holstein cows, milked twice a day and cooled within an hour",
     category: ProductCategory.DAIRY,
   },
   {
-    name: "Euljiro Wood Shop",
-    note: "Stools and shelves from pallets, crates and cable drums",
+    name: "Eco Agro Farm · Fields",
+    note: "Corn silage and alfalfa from 180 hectares of our own fields",
+    category: ProductCategory.FEED,
+  },
+  {
+    name: "Eco Agro Farm · Compost yard",
+    note: "Worm compost and pellets made from the farm's own manure",
     category: ProductCategory.FERTILIZER,
   },
   {
-    name: "Incheon Bottle Works",
-    note: "Glassware and fabric from collected bottles",
-    category: ProductCategory.FEED,
+    name: "Eco Tech · Seoul lab",
+    note: "Vertical towers, sensors and irrigation, installed by our engineers",
+    category: ProductCategory.FARM_TECH,
   },
 ];
 const categories = [
@@ -72,17 +72,27 @@ export default function Products(props: ProductsProps) {
   const { onAdd } = props;
   const { setProducts } = actionDispatch(useDispatch());
   const { products } = useSelector(productsRetriever);
-  const [productSearch, setProductSearch] = useState<ProductInquiry>({
-    page: 1,
-    limit: 9,
-    order: "createdAt",
-    productCategory: ProductCategory.DAIRY,
-    search: "",
+  // ECOLOOP: tanlangan kategoriya/sort/sahifa mahsulotdan qaytganda saqlanib qoladi
+  const [productSearch, setProductSearch] = useState<ProductInquiry>(() => {
+    const saved = sessionStorage.getItem("productSearch");
+    return {
+      page: 1,
+      limit: 9,
+      order: "createdAt",
+      productCategory: ProductCategory.DAIRY,
+      ...(saved ? JSON.parse(saved) : {}),
+      search: "",
+    };
   });
   const [searchText, setSearchText] = useState<string>(""); // input qiymatini saqlash
   const history = useHistory(); //router orqali boshqa sahifaga otish
   /** BACKEND DATA FETCH */
   useEffect(() => {
+    const { page, order, productCategory } = productSearch;
+    sessionStorage.setItem(
+      "productSearch",
+      JSON.stringify({ page, order, productCategory }),
+    );
     const product = new ProductService();
     product
       .getProducts(productSearch)
@@ -136,8 +146,11 @@ export default function Products(props: ProductsProps) {
           {/* STORE HEADER & SEARCH */}
           <Stack className="avatar-big-box">
             <Box className="top-text">
-              <h1>Shop the loop</h1>
-              <p>Everything here is new, reused or remade with less waste.</p>
+              <h1>Wholesale catalogue</h1>
+              <p>
+                Bulk dairy, feed and fertilizer from Eco Agro Farm, and farm
+                technology from Eco Tech.
+              </p>
             </Box>
             <Stack className="single-search-big-box">
               <SearchIcon className="search-icon" />
@@ -307,8 +320,8 @@ export default function Products(props: ProductsProps) {
         <Container>
           <Box className="section_head">
             <div>
-              <h2 className="section_title">Who makes it</h2>
-              <p>Small workshops and collectors around Seoul and Incheon.</p>
+              <h2 className="section_title">Who produces it</h2>
+              <p>Two EcoLoop companies: a farm in Icheon and a tech lab in Seoul.</p>
             </div>
           </Box>
           <Box className="brands-wrapper">
