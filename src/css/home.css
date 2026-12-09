@@ -114,7 +114,7 @@
 }
 .partner-row {
   display: grid;
-  grid-template-columns: 1fr 140px 80px 150px;
+  grid-template-columns: 1fr 110px 200px 140px;
   align-items: center;
   gap: 20px;
   padding: 16px 20px;

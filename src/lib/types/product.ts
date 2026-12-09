@@ -20,6 +20,7 @@ export interface Product {
   productPrice: number;
   productLeftCount: number;
   productUnit?: ProductUnit;
+  productMinQty?: number;
   productPackages?: ProductPackage[];
   productDesc?: string;
   productImages: string[];

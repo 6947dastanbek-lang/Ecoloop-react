@@ -231,7 +231,10 @@ export default function Products(props: ProductsProps) {
                     const imagePath = `${serverApi}/${product.productImages[0]}`;
                     // ECOLOOP: to'plamli texnika — eng kichik to'plam; litr/kg — 1 birlik narxi
                     const firstPackage = product.productPackages?.[0];
-                    const unit = unitRules(product.productUnit);
+                    const unit = unitRules(
+                      product.productUnit,
+                      product.productMinQty,
+                    );
                     return (
                       <Stack
                         key={product._id}
@@ -256,6 +259,7 @@ export default function Products(props: ProductsProps) {
                                   : product.productPrice,
                                 image: product.productImages[0],
                                 unit: product.productUnit,
+                                min: unit.min,
                                 option: firstPackage
                                   ? `${firstPackage.size} · ${firstPackage.label}`
                                   : undefined,

@@ -10,6 +10,7 @@ import { CartItem } from "../../../lib/types/search";
 import {
   formatPrice,
   formatQty,
+  MIN_ORDER_TOTAL,
   serverApi,
   unitRules,
 } from "../../../lib/config";
@@ -38,7 +39,9 @@ export default function Basket(props: BasketProps) {
     0,
   );
 
-  const shippingCost: number = itemsPrice < 50000 ? 3000 : 0;
+  // ECOLOOP: ulgurji savdo — eng kam buyurtma ₩100,000, yetkazish bepul
+  const shippingCost: number = 0;
+  const belowMinimum = itemsPrice < MIN_ORDER_TOTAL;
 
   const totalPrice = itemsPrice + shippingCost;
 
@@ -151,7 +154,10 @@ export default function Basket(props: BasketProps) {
                       </span>
                       <button
                         onClick={() =>
-                          onAdd({ ...item, quantity: unitRules(item.unit).step })
+                          onAdd({
+                            ...item,
+                            quantity: unitRules(item.unit, item.min).step,
+                          })
                         }
                         className="add"
                         aria-label="Increase quantity"
@@ -183,9 +189,10 @@ export default function Basket(props: BasketProps) {
                   {shippingCost === 0 ? "Free" : formatPrice(shippingCost)}
                 </span>
               </div>
-              {shippingCost !== 0 && (
+              {belowMinimum && (
                 <p className="free-hint">
-                  Add {formatPrice(50000 - itemsPrice)} more for free delivery
+                  Minimum order is {formatPrice(MIN_ORDER_TOTAL)}. Add{" "}
+                  {formatPrice(MIN_ORDER_TOTAL - itemsPrice)} more to place it.
                 </p>
               )}
               <div className="basket-sum basket-total">
@@ -206,6 +213,7 @@ export default function Basket(props: BasketProps) {
                   </p>
                   <Button
                     onClick={proceedOrderHandler}
+                    disabled={belowMinimum}
                     variant={"contained"}
                     fullWidth
                     className="order-btn"

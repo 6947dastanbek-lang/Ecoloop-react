@@ -6,5 +6,6 @@ export interface CartItem {
   price: number;
   image: string;
   unit?: string; // ECOLOOP: LITER | KG | SET
+  min?: number; // ECOLOOP: mahsulotning minimal miqdori
   option?: string; // ECOLOOP: tanlangan to'plam, masalan "Medium · 5 towers"
 }

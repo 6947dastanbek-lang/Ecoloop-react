@@ -43,7 +43,7 @@ const useBasket = () => {
 
   const onRemove = (input: CartItem) => {
     const exist: any = cartItems.find((item: CartItem) => isSame(item, input));
-    const { min, step } = unitRules(exist.unit);
+    const { min, step } = unitRules(exist.unit, exist.min);
 
     if (exist.quantity - step < min) {
       const cartUpdate = cartItems.filter(

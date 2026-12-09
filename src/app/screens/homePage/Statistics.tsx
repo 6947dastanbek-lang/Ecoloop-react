@@ -9,11 +9,11 @@ export default function Statistics() {
         <Stack className="info">
           <Stack className="static-box">
             <Box className="static-num">4</Box>
-            <Box className="static-text">categories, one store</Box>
+            <Box className="static-text">categories from one farm and one lab</Box>
           </Stack>
           <Stack className="static-box">
-            <Box className="static-num">₩50,000</Box>
-            <Box className="static-text">free delivery from this total</Box>
+            <Box className="static-num">₩100,000</Box>
+            <Box className="static-text">minimum order, free delivery</Box>
           </Stack>
           <Stack className="static-box">
             <Box className="static-num">+1</Box>

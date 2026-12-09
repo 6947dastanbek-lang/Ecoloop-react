@@ -4,8 +4,12 @@ export const faq = [
     answer: "Add products to the basket, log in, then press Place order. The order waits in Unpaid until you pay for it.",
   },
   {
+    question: "What is the minimum order?",
+    answer: "Each product shows its own minimum, for example 50 L of milk or 500 kg of silage. Farm tech comes in Small, Medium and Large sets, from one set. The whole order must be at least ₩100,000.",
+  },
+  {
     question: "How much is delivery?",
-    answer: "Delivery is free when the items total ₩50,000 or more. Below that, it is a flat ₩3,000 anywhere in Korea.",
+    answer: "Delivery is free anywhere in Korea. The minimum order is ₩100,000, so small orders cannot be placed.",
   },
   {
     question: "What are eco points?",

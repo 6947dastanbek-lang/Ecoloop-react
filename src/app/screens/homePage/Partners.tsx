@@ -1,40 +1,42 @@
 import React from "react";
 import { Box, Container, Stack } from "@mui/material";
-import { partners } from "../../../lib/data/partners";
+import { donors } from "../../../lib/data/partners";
 import { formatPrice } from "../../../lib/config";
 
-// ECOLOOP: foyda yuboriladigan hamkor tashkilotlar ro'yxati
+// ECOLOOP: katta hajmda sotib olib, ehson fondimizga ehson qilgan fermalar va xaridorlar
 export default function Partners() {
+  const total = donors.reduce((sum, donor) => sum + donor.donated, 0);
   return (
     <div className={"partners-frame"}>
       <Container>
         <Stack>
           <Box className="section_head">
             <div>
-              <h2 className="section_title">Our eco partners</h2>
+              <h2 className="section_title">Our donors</h2>
               <p>
-                Local groups we send profit to. They run the projects, we pay
-                for them and share their reports with you.
+                Farms and businesses across Korea that buy from us in bulk and
+                add a donation to the EcoLoop fund. Together they gave{" "}
+                {formatPrice(total)} this year.
               </p>
             </div>
           </Box>
           <div className="partner-list">
             <div className="partner-row partner-head" aria-hidden="true">
-              <span>Partner</span>
-              <span>Country</span>
-              <span>Since</span>
-              <span className="partner-funded">Funded so far</span>
+              <span>Buyer</span>
+              <span>Region</span>
+              <span>Bought from us</span>
+              <span className="partner-funded">Donated</span>
             </div>
-            {partners.map((partner) => (
-              <div className="partner-row" key={partner.name}>
+            {donors.map((donor) => (
+              <div className="partner-row" key={donor.name}>
                 <div className="partner-name">
-                  <strong>{partner.name}</strong>
-                  <span>{partner.focus}</span>
+                  <strong>{donor.name}</strong>
+                  <span>{donor.focus}</span>
                 </div>
-                <span className="partner-country">{partner.country}</span>
-                <span className="partner-since">{partner.since}</span>
+                <span className="partner-country">{donor.region}</span>
+                <span className="partner-since">{donor.bought}</span>
                 <span className="partner-funded">
-                  {formatPrice(partner.funded)}
+                  {formatPrice(donor.donated)}
                 </span>
               </div>
             ))}

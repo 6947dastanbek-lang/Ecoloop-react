@@ -76,7 +76,10 @@ export default function ChosenProduct(props: ChosenProductProps) {
   const [quantity, setQuantity] = useState<number>(1);
   const [quantityText, setQuantityText] = useState<string>("1");
   const [packageIndex, setPackageIndex] = useState<number>(0);
-  const unit = unitRules(chosenProduct?.productUnit);
+  const unit = unitRules(
+    chosenProduct?.productUnit,
+    chosenProduct?.productMinQty,
+  );
   const maxQuantity = Math.max(chosenProduct?.productLeftCount ?? 0, unit.min);
 
   useEffect(() => {
@@ -294,6 +297,7 @@ export default function ChosenProduct(props: ChosenProductProps) {
                       price: unitPrice,
                       image: chosenProduct.productImages[0],
                       unit: chosenProduct.productUnit,
+                      min: unit.min,
                       option: chosenPackage
                         ? `${chosenPackage.size} · ${chosenPackage.label}`
                         : undefined,

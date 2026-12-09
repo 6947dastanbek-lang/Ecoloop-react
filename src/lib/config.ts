@@ -32,10 +32,14 @@ export const UnitLabel: Record<string, string> = {
   SET: "pc",
 };
 
-export const unitRules = (unit?: string) =>
-  unit === "LITER" || unit === "KG"
-    ? { min: 10, step: 10, label: UnitLabel[unit] }
-    : { min: 1, step: 1, label: unit === "SET" ? "pc" : "" };
+// minQty — mahsulotning o'z minimal miqdori (masalan silos 500 kg); qadam katta miqdorlarda 100
+export const unitRules = (unit?: string, minQty?: number) => {
+  if (unit === "LITER" || unit === "KG") {
+    const min = minQty ?? 10;
+    return { min, step: min >= 100 ? 100 : 10, label: UnitLabel[unit] };
+  }
+  return { min: minQty ?? 1, step: 1, label: unit === "SET" ? "pc" : "" };
+};
 
 export const formatQty = (quantity: number, unit?: string): string => {
   const { label } = unitRules(unit);
@@ -43,3 +47,6 @@ export const formatQty = (quantity: number, unit?: string): string => {
     ? `${quantity.toLocaleString("ko-KR")} ${label}`
     : String(quantity);
 };
+
+// ECOLOOP: eng kam buyurtma summasi (yetkazish bepul)
+export const MIN_ORDER_TOTAL = 100000;
