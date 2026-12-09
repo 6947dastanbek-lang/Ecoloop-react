@@ -1,6 +1,6 @@
 /** SweetAlertHandling **/
 import Swal from "sweetalert2";
-import { Messages } from "./config";
+import { Messages, formatPrice } from "./config";
 
 // ECOLOOP: standart alert o'rniga sayt uslubidagi markazdagi xabar kartasi
 const ecoToast = (kind: "error" | "success", msg: string, duration: number) =>
@@ -65,30 +65,36 @@ export const sweetConfirm = async (
   return result.isConfirmed;
 };
 
-// ECOLOOP: to'lovdan keyingi rahmat oynasi — foyda qayerga ketishi va +1 eco ball
-const profitShares = [
-  { label: "Eco events", share: 50, kind: "events" },
-  { label: "Global eco partners", share: 30, kind: "partners" },
-  { label: "Charity", share: 20, kind: "charity" },
+// ECOLOOP: to'lovdan keyingi rahmat oynasi — buyurtma summasining 30% qayerga ketishi va +1 eco ball
+const ecoShares = [
+  { label: "Tree planting and clean-ups", share: 15, kind: "events" },
+  { label: "Farm days for kids", share: 9, kind: "kids" },
+  { label: "Donation fund", share: 6, kind: "fund" },
 ];
 
-export const sweetThankYou = async (orderTotal: string) => {
-  const bar = profitShares
-    .map((s) => `<span class="ty-bar_${s.kind}" style="flex:${s.share}"></span>`)
-    .join("");
-  const rows = profitShares
+export const sweetThankYou = async (orderTotal: number, orderDelivery: number) => {
+  const itemsTotal = orderTotal - orderDelivery;
+  const ecoTotal = Math.round((itemsTotal * 30) / 100);
+  const bar =
+    `<span class="ty-bar_business" style="flex:70"></span>` +
+    ecoShares
+      .map((s) => `<span class="ty-bar_${s.kind}" style="flex:${s.share}"></span>`)
+      .join("");
+  const rows = ecoShares
     .map(
       (s) =>
-        `<li><span class="ty-dot ty-bar_${s.kind}"></span>${s.label}<b>${s.share}%</b></li>`,
+        `<li><span class="ty-dot ty-bar_${s.kind}"></span>${s.label}<b>${formatPrice(
+          Math.round((itemsTotal * s.share) / 100),
+        )}</b></li>`,
     )
     .join("");
 
   await Swal.fire({
     title: "Thank you, your order is paid",
     html: `
-      <p class="ty-lead">We received ${orderTotal} and are packing your order now.</p>
+      <p class="ty-lead">We received ${formatPrice(orderTotal)} and are preparing your delivery now.</p>
       <div class="ty-point"><b>+1</b><span>eco point added to your profile</span></div>
-      <p class="ty-split-title">Where the profit from this order goes</p>
+      <p class="ty-split-title">${formatPrice(ecoTotal)} of your order (30%) goes to eco development</p>
       <div class="ty-bar">${bar}</div>
       <ul class="ty-list">${rows}</ul>
     `,

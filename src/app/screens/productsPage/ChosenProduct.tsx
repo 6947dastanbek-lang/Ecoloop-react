@@ -197,8 +197,8 @@ export default function ChosenProduct(props: ChosenProductProps) {
               <p className="mission-note">
                 <LoopMark size={24} strokeWidth={16} stroke="currentColor" />
                 <span>
-                  ECOLOOP profit from this product pays for eco events, global
-                  eco partners and charity.
+                  30% of what you pay goes to tree planting, farm days for kids
+                  and our donation fund.
                 </span>
               </p>
               {/* ECOLOOP: to'plam o'lchami (texnika) */}

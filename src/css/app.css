@@ -426,9 +426,12 @@
 .eco-thanks .ty-bar_events {
   background: var(--moss);
 }
-.eco-thanks .ty-bar_partners {
+.eco-thanks .ty-bar_business {
+  background: var(--line);
+}
+.eco-thanks .ty-bar_kids {
   background: #6f9be0;
 }
-.eco-thanks .ty-bar_charity {
+.eco-thanks .ty-bar_fund {
   background: #e0ac4f;
 }

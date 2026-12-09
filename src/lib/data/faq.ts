@@ -9,15 +9,15 @@ export const faq = [
   },
   {
     question: "What are eco points?",
-    answer: "You get 1 eco point every time you pay for an order. Each point is one order whose profit helped fund eco projects. Members with the most points appear on the home page.",
+    answer: "You get 1 eco point every time you pay for an order. Each point is one paid order, 30% of which went to eco development. Buyers with the most points appear on the home page.",
   },
   {
-    question: "Where does the ECOLOOP profit go?",
-    answer: "Half of the profit pays for eco events such as clean-ups and tree planting, 30% goes to our global eco partners and 20% to charity donations. Funded projects and partners are listed on the home page.",
+    question: "Where does 30% of my payment go?",
+    answer: "EcoLoop spends 30% of all revenue on eco development: 15% on tree planting and clean-ups, 9% on farm days for kids and 6% on our donation fund. The other 70% runs the farm and the tech lab.",
   },
   {
     question: "What do the conditions mean?",
-    answer: "New is unused. Like new has been used a few times with no marks. Used shows signs of wear, described on the product page.",
+    answer: "New is unused. Like new and Used apply to farm machines we have refurbished, and any wear is described on the product page.",
   },
   {
     question: "How can I cancel an order?",

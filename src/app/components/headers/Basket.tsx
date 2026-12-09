@@ -200,8 +200,9 @@ export default function Basket(props: BasketProps) {
               ) : (
                 <>
                   <p className="basket-mission">
-                    The profit from this order goes to eco events, eco partners
-                    and charity.
+                    {formatPrice(Math.round(itemsPrice * 0.3))} of this order
+                    (30%) goes to tree planting, farm days for kids and our
+                    donation fund.
                   </p>
                   <Button
                     onClick={proceedOrderHandler}

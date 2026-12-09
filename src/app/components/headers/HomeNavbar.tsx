@@ -147,8 +147,8 @@ export default function HomeNavbar(props: HomeNavbarProps) {
             <Box className={"wel-txt"}>
               EcoLoop runs two companies. Eco Agro Farm sells milk, silage and
               organic fertilizer in bulk, and Eco Tech equips farms with
-              vertical towers, sensors and drip irrigation. 30% of all revenue
-              goes to eco development.
+              vertical towers, spraying drones, milking systems and
+              irrigation. 30% of all revenue goes to eco development.
             </Box>
             {/* ECOLOOP: foyda qayerga ketishini ko'rsatadigan chiziq */}
             <Box className={"profit-split"}>

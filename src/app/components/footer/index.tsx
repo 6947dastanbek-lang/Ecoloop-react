@@ -17,9 +17,10 @@ export default function Footer() {
               ecoloop
             </Link>
             <Box className={"foot-desc-txt"}>
-              One Seoul store for eco-friendly, recycled and
-              upcycled goods plus small furniture. Our profit pays for eco
-              events, global eco partners and charity donations.
+              EcoLoop runs Eco Agro Farm in Icheon and the Eco Tech lab in
+              Seoul, selling wholesale to farms and businesses across Korea.
+              30% of our revenue goes to tree planting, farm days for kids and
+              our donation fund.
             </Box>
           </Stack>
           <Stack className="footer-columns">

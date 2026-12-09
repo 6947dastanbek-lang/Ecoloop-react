@@ -60,7 +60,7 @@ const makers = [
   },
   {
     name: "Eco Tech · Seoul lab",
-    note: "Vertical towers, sensors and irrigation, installed by our engineers",
+    note: "Towers, drones, milking systems and irrigation, installed by our engineers",
     category: ProductCategory.FARM_TECH,
   },
 ];

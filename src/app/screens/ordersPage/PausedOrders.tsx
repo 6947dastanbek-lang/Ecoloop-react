@@ -79,7 +79,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
 
       const confirmation = await sweetConfirm(
         "Pay for this order?",
-        "Part of the profit from this order goes to eco projects and partners around the world.",
+        "30% of this order goes to tree planting, farm days for kids and our donation fund.",
         "Pay now",
       );
 
@@ -88,7 +88,10 @@ export default function PausedOrders(props: PausedOrdersProps) {
         await order.updateOrder(input);
         setValue("2");
         setOrderBuilder(new Date());
-        await sweetThankYou(formatPrice(paidOrder?.orderTotal ?? 0));
+        await sweetThankYou(
+          paidOrder?.orderTotal ?? 0,
+          paidOrder?.orderDelivery ?? 0,
+        );
       }
     } catch (err) {
       console.log(err);
