@@ -14,10 +14,10 @@ export const formatPrice = (price: number): string =>
 
 // ECOLOOP: enum qiymatlarini UI uchun o'qiladigan nomga aylantirish
 export const CategoryLabel: Record<string, string> = {
-  ECO_FRIENDLY: "Eco-friendly",
-  RECYCLED: "Recycled",
-  SMALL_FURNITURE: "Small furniture",
-  UPCYCLED: "Upcycled",
+  DAIRY: "Dairy",
+  FEED: "Silage & feed",
+  FERTILIZER: "Organic fertilizer",
+  FARM_TECH: "Farm tech",
 };
 export const ConditionLabel: Record<string, string> = {
   NEW: "New",

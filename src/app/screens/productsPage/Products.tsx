@@ -44,29 +44,29 @@ const makers = [
   {
     name: "Seongsu Upcycle Lab",
     note: "Bags and planters from old tires and banners",
-    category: ProductCategory.UPCYCLED,
+    category: ProductCategory.FARM_TECH,
   },
   {
     name: "Mangwon Refill Station",
     note: "Soap, shampoo bars and kitchen refills",
-    category: ProductCategory.ECO_FRIENDLY,
+    category: ProductCategory.DAIRY,
   },
   {
     name: "Euljiro Wood Shop",
     note: "Stools and shelves from pallets, crates and cable drums",
-    category: ProductCategory.SMALL_FURNITURE,
+    category: ProductCategory.FERTILIZER,
   },
   {
     name: "Incheon Bottle Works",
     note: "Glassware and fabric from collected bottles",
-    category: ProductCategory.RECYCLED,
+    category: ProductCategory.FEED,
   },
 ];
 const categories = [
-  ProductCategory.ECO_FRIENDLY,
-  ProductCategory.RECYCLED,
-  ProductCategory.SMALL_FURNITURE,
-  ProductCategory.UPCYCLED,
+  ProductCategory.DAIRY,
+  ProductCategory.FEED,
+  ProductCategory.FERTILIZER,
+  ProductCategory.FARM_TECH,
 ];
 export default function Products(props: ProductsProps) {
   const { onAdd } = props;
@@ -76,7 +76,7 @@ export default function Products(props: ProductsProps) {
     page: 1,
     limit: 9,
     order: "createdAt",
-    productCategory: ProductCategory.ECO_FRIENDLY,
+    productCategory: ProductCategory.DAIRY,
     search: "",
   });
   const [searchText, setSearchText] = useState<string>(""); // input qiymatini saqlash

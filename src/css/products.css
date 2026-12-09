@@ -143,16 +143,16 @@
 .category-tab.active::before {
   background: #fff;
 }
-.tab_ECO_FRIENDLY {
-  --chip: var(--moss);
-}
-.tab_RECYCLED {
+.tab_DAIRY {
   --chip: var(--cobalt);
 }
-.tab_SMALL_FURNITURE {
+.tab_FEED {
   --chip: var(--amber);
 }
-.tab_UPCYCLED {
+.tab_FERTILIZER {
+  --chip: var(--moss);
+}
+.tab_FARM_TECH {
   --chip: var(--plum);
 }
 .dishes-filter-box {

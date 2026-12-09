@@ -11,8 +11,8 @@ export enum ProductStatus {
 }
 
 export enum ProductCategory {
-  ECO_FRIENDLY = "ECO_FRIENDLY",
-  RECYCLED = "RECYCLED",
-  SMALL_FURNITURE = "SMALL_FURNITURE",
-  UPCYCLED = "UPCYCLED",
+  DAIRY = "DAIRY",
+  FEED = "FEED",
+  FERTILIZER = "FERTILIZER",
+  FARM_TECH = "FARM_TECH",
 }

@@ -101,16 +101,16 @@
   border-radius: 2px;
   background: var(--chip);
 }
-.chip_ECO_FRIENDLY {
-  --chip: var(--moss);
-}
-.chip_RECYCLED {
+.chip_DAIRY {
   --chip: var(--cobalt);
 }
-.chip_SMALL_FURNITURE {
+.chip_FEED {
   --chip: var(--amber);
 }
-.chip_UPCYCLED {
+.chip_FERTILIZER {
+  --chip: var(--moss);
+}
+.chip_FARM_TECH {
   --chip: var(--plum);
 }
 

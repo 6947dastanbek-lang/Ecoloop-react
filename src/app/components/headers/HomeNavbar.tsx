@@ -196,10 +196,10 @@ export default function HomeNavbar(props: HomeNavbarProps) {
               animated
             />
             <ul className={"loop-legend"}>
-              <li className="chip chip_ECO_FRIENDLY">Eco-friendly</li>
-              <li className="chip chip_RECYCLED">Recycled</li>
-              <li className="chip chip_SMALL_FURNITURE">Small furniture</li>
-              <li className="chip chip_UPCYCLED">Upcycled</li>
+              <li className="chip chip_DAIRY">Dairy</li>
+              <li className="chip chip_FEED">Silage & feed</li>
+              <li className="chip chip_FERTILIZER">Organic fertilizer</li>
+              <li className="chip chip_FARM_TECH">Farm tech</li>
             </ul>
           </Box>
         </Stack>

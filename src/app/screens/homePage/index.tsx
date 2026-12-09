@@ -39,7 +39,7 @@ export default function HomePage() {
         page: 1,
         limit: 4,
         order: "productViews",
-        productCategory: ProductCategory.ECO_FRIENDLY,
+        productCategory: ProductCategory.DAIRY,
       })
       .then((data) => setPopularProducts(data))
       .catch((err) => console.log(err));
@@ -48,7 +48,7 @@ export default function HomePage() {
         page: 1,
         limit: 4,
         order: "createdAt",
-        productCategory: ProductCategory.ECO_FRIENDLY,
+        productCategory: ProductCategory.DAIRY,
       })
       .then((data) => setNewProducts(data))
       .catch((err) => console.log(err));
