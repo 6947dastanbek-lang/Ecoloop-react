@@ -10,6 +10,7 @@ import { LoginInput, MemberInput } from "../../../lib/types/member";
 import MemberService from "../../services/MemberService";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
 import { useGlobals } from "../../hooks/useGlobals";
+import { useT } from "../../hooks/useT";
 
 /** STYLES **/
 const modalSx = {
@@ -32,6 +33,7 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
   const [memberPhone, setMemberPhone] = useState<string>("");
   const [memberPassword, setMemberPassword] = useState<string>("");
   const { setAuthMember } = useGlobals();
+  const t = useT();
 
   /** HANDLERS **/
   const handleUsername = (e: T) => {
@@ -120,25 +122,25 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
         <Fade in={signupOpen}>
           <Stack className="auth-paper" direction={"row"}>
             {authSide(
-              "Join the loop",
-              "Every order you pay for earns an eco point.",
+              t("auth.joinTitle"),
+              t("auth.joinText"),
             )}
             <Stack className="auth-form">
-              <h2 id="signup-modal-title">Create an account</h2>
+              <h2 id="signup-modal-title">{t("auth.signupTitle")}</h2>
               <TextField
-                label="Username"
+                label={t("auth.username")}
                 variant="outlined"
                 onChange={handleUsername}
                 onKeyDown={handlePasswordKeyDown}
               />
               <TextField
-                label="Phone number"
+                label={t("auth.phone")}
                 variant="outlined"
                 onChange={handlePhone}
                 onKeyDown={handlePasswordKeyDown}
               />
               <TextField
-                label="Password"
+                label={t("auth.password")}
                 type="password"
                 variant="outlined"
                 onChange={handlePassword}
@@ -150,7 +152,7 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
                 startIcon={<LoginIcon />}
                 onClick={handleSignupRequest}
               >
-                Sign up
+                {t("auth.signup")}
               </Button>
             </Stack>
           </Stack>
@@ -168,17 +170,17 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       >
         <Fade in={loginOpen}>
           <Stack className="auth-paper" direction={"row"}>
-            {authSide("Welcome back", "Your basket is waiting where you left it.")}
+            {authSide(t("auth.welcome"), t("auth.welcomeText"))}
             <Stack className="auth-form">
-              <h2 id="login-modal-title">Log in</h2>
+              <h2 id="login-modal-title">{t("auth.loginTitle")}</h2>
               <TextField
-                label="Username"
+                label={t("auth.username")}
                 variant="outlined"
                 onChange={handleUsername}
                 onKeyDown={handlePasswordKeyDown}
               />
               <TextField
-                label="Password"
+                label={t("auth.password")}
                 variant="outlined"
                 type="password"
                 onChange={handlePassword}
@@ -190,7 +192,7 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
                 startIcon={<LoginIcon />}
                 onClick={handleLoginRequest}
               >
-                Log in
+                {t("auth.login")}
               </Button>
             </Stack>
           </Stack>

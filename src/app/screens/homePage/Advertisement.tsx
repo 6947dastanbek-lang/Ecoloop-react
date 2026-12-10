@@ -1,20 +1,22 @@
 import React, { useState } from "react";
 import { Container } from "@mui/material";
 import { Link } from "react-router-dom";
+import { useT } from "../../hooks/useT";
 
 // ECOLOOP: Burak dagi video reklama kabi — eco tadbirlar videolari navbat bilan o'ynaydi
 const clips = [
-  { src: "/video/eco-1.mp4", label: "Tree planting" },
-  { src: "/video/eco-2.mp4", label: "Beach clean-up" },
-  { src: "/video/eco-3.mp4", label: "Forest clean-up" },
-  { src: "/video/eco-4.mp4", label: "Riverbank clean-up" },
-  { src: "/video/eco-5.mp4", label: "Seedlings" },
-  { src: "/video/eco-6.mp4", label: "Forest" },
-  { src: "/video/eco-7.mp4", label: "Kids' garden day" },
-];
+  { src: "/video/eco-1.mp4", label: "clip.trees" },
+  { src: "/video/eco-2.mp4", label: "clip.beach" },
+  { src: "/video/eco-3.mp4", label: "clip.forest" },
+  { src: "/video/eco-4.mp4", label: "clip.river" },
+  { src: "/video/eco-5.mp4", label: "clip.seedlings" },
+  { src: "/video/eco-6.mp4", label: "clip.forest2" },
+  { src: "/video/eco-7.mp4", label: "clip.kids" },
+] as const;
 
 export default function Advertisement() {
   const [current, setCurrent] = useState<number>(0);
+  const t = useT();
 
   // video tugasa keyingisiga o'tadi, oxirgisidan keyin boshiga qaytadi
   const nextClip = () => setCurrent((current + 1) % clips.length);
@@ -35,13 +37,10 @@ export default function Advertisement() {
           />
           <div className="ads-shade" />
           <div className="ads-text">
-            <h2>Your orders pay for days like this</h2>
-            <p>
-              Clean-ups, tree planting and garden days around the world are
-              funded by ECOLOOP profit, together with our eco partners.
-            </p>
+            <h2>{t("ads.title")}</h2>
+            <p>{t("ads.text")}</p>
             <Link to="/products" className="ads-link">
-              Start shopping
+              {t("ads.cta")}
             </Link>
           </div>
           <div className="ads-clips">
@@ -50,10 +49,10 @@ export default function Advertisement() {
                 key={clip.src}
                 className={index === current ? "ads-clip active" : "ads-clip"}
                 onClick={() => setCurrent(index)}
-                aria-label={`Play ${clip.label}`}
+                aria-label={t("ads.play", { label: t(clip.label) })}
               />
             ))}
-            <span className="ads-clip-label">{clips[current].label}</span>
+            <span className="ads-clip-label">{t(clips[current].label)}</span>
           </div>
         </div>
       </Container>

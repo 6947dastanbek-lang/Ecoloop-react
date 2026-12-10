@@ -18,6 +18,7 @@ import { useGlobals } from "../../hooks/useGlobals";
 import OrderService from "../../services/OrderService";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
 import { MemberType } from "../../../lib/enums/member.enum";
+import { useT } from "../../hooks/useT";
 interface BasketProps {
   cartItems: CartItem[];
   onAdd: (item: CartItem) => void;
@@ -30,6 +31,7 @@ export default function Basket(props: BasketProps) {
   const { cartItems, onAdd, onRemove, onDelete, onDeleteAll, setLoginOpen } =
     props;
   const { authMember, setOrderBuilder } = useGlobals();
+  const t = useT();
   // ECOLOOP: store (admin) akkaunti profilini o'zgartira oladi, lekin buyurtma bera olmaydi
   const isStore = authMember?.memberType === MemberType.STORE;
   const history = useHistory();
@@ -103,8 +105,8 @@ export default function Basket(props: BasketProps) {
           <Box className={"all-check-box"}>
             {cartItems.length === 0 ? (
               <div className="basket-empty">
-                <strong>Your basket is empty</strong>
-                <span>Add products from the Products page.</span>
+                <strong>{t("basket.empty")}</strong>
+                <span>{t("basket.emptyHint")}</span>
               </div>
             ) : (
               <Stack
@@ -113,9 +115,9 @@ export default function Basket(props: BasketProps) {
                 alignItems={"center"}
                 width={"100%"}
               >
-                <strong>Basket</strong>
+                <strong>{t("basket.title")}</strong>
                 <button className="clear-all" onClick={() => onDeleteAll()}>
-                  Remove all
+                  {t("basket.removeAll")}
                 </button>
               </Stack>
             )}
@@ -145,7 +147,7 @@ export default function Basket(props: BasketProps) {
                       <button
                         onClick={() => onRemove(item)}
                         className="remove"
-                        aria-label="Decrease quantity"
+                        aria-label={t("basket.decrease")}
                       >
                         −
                       </button>
@@ -160,7 +162,7 @@ export default function Basket(props: BasketProps) {
                           })
                         }
                         className="add"
-                        aria-label="Increase quantity"
+                        aria-label={t("basket.increase")}
                       >
                         +
                       </button>
@@ -168,7 +170,7 @@ export default function Basket(props: BasketProps) {
                     <button
                       className={"cancel-btn"}
                       onClick={() => onDelete(item)}
-                      aria-label="Remove item"
+                      aria-label={t("basket.remove")}
                     >
                       <CloseIcon fontSize="small" />
                     </button>
@@ -180,36 +182,39 @@ export default function Basket(props: BasketProps) {
           {cartItems.length !== 0 ? (
             <Box className={"basket-order"}>
               <div className="basket-sum">
-                <span>Items</span>
+                <span>{t("basket.items")}</span>
                 <span>{formatPrice(itemsPrice)}</span>
               </div>
               <div className="basket-sum">
-                <span>Delivery</span>
+                <span>{t("basket.delivery")}</span>
                 <span>
-                  {shippingCost === 0 ? "Free" : formatPrice(shippingCost)}
+                  {shippingCost === 0
+                    ? t("basket.free")
+                    : formatPrice(shippingCost)}
                 </span>
               </div>
               {belowMinimum && (
                 <p className="free-hint">
-                  Minimum order is {formatPrice(MIN_ORDER_TOTAL)}. Add{" "}
-                  {formatPrice(MIN_ORDER_TOTAL - itemsPrice)} more to place it.
+                  {t("basket.minHint", {
+                    min: formatPrice(MIN_ORDER_TOTAL),
+                    more: formatPrice(MIN_ORDER_TOTAL - itemsPrice),
+                  })}
                 </p>
               )}
               <div className="basket-sum basket-total">
-                <span>Total</span>
+                <span>{t("basket.total")}</span>
                 <span>{formatPrice(totalPrice)}</span>
               </div>
               {isStore ? (
                 <p className="basket-store-note">
-                  You are logged in as the store. Log in with a customer account
-                  to place orders.
+                  {t("basket.storeNote")}
                 </p>
               ) : (
                 <>
                   <p className="basket-mission">
-                    {formatPrice(Math.round(itemsPrice * 0.3))} of this order
-                    (30%) goes to tree planting, farm days for kids and our
-                    donation fund.
+                    {t("basket.mission", {
+                      amount: formatPrice(Math.round(itemsPrice * 0.3)),
+                    })}
                   </p>
                   <Button
                     onClick={proceedOrderHandler}
@@ -218,7 +223,7 @@ export default function Basket(props: BasketProps) {
                     fullWidth
                     className="order-btn"
                   >
-                    Place order
+                    {t("basket.placeOrder")}
                   </Button>
                 </>
               )}

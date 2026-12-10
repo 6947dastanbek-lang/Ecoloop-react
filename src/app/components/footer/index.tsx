@@ -3,9 +3,11 @@ import { Box, Container, Stack } from "@mui/material";
 import { Link } from "react-router-dom";
 import { useGlobals } from "../../hooks/useGlobals";
 import LoopMark from "../loop";
+import { useT } from "../../hooks/useT";
 
 export default function Footer() {
   const { authMember } = useGlobals();
+  const t = useT();
 
   return (
     <footer className="footer">
@@ -17,35 +19,32 @@ export default function Footer() {
               ecoloop
             </Link>
             <Box className={"foot-desc-txt"}>
-              EcoLoop runs Eco Agro Farm in Icheon and the Eco Tech lab in
-              Seoul, selling wholesale to farms and businesses across Korea.
-              30% of our revenue goes to tree planting, farm days for kids and
-              our donation fund.
+              {t("footer.about")}
             </Box>
           </Stack>
           <Stack className="footer-columns">
             <Box>
-              <Box className={"foot-category-title"}>Shop</Box>
+              <Box className={"foot-category-title"}>{t("footer.shop")}</Box>
               <Box className={"foot-category-link"}>
-                <Link to="/">Home</Link>
-                <Link to="/products">Products</Link>
-                {authMember && <Link to="/orders">Orders</Link>}
-                <Link to="/help">Help</Link>
+                <Link to="/">{t("nav.home")}</Link>
+                <Link to="/products">{t("nav.products")}</Link>
+                {authMember && <Link to="/orders">{t("nav.orders")}</Link>}
+                <Link to="/help">{t("nav.help")}</Link>
               </Box>
             </Box>
             <Box>
-              <Box className={"foot-category-title"}>Find us</Box>
+              <Box className={"foot-category-title"}>{t("footer.findUs")}</Box>
               <Box className="foot-category-link">
-                <span>Seongsu-dong, Seongdong-gu, Seoul</span>
+                <span>{t("footer.address")}</span>
                 <span>+82 2 1234 5678</span>
                 <span>hello@ecoloop.kr</span>
-                <span>Daily 10:00–20:00</span>
+                <span>{t("footer.hours")}</span>
               </Box>
             </Box>
           </Stack>
         </Stack>
         <Stack className={"copyright-txt"}>
-          © {new Date().getFullYear()} EcoLoop. All rights reserved.
+          © {new Date().getFullYear()} EcoLoop. {t("footer.rights")}
         </Stack>
       </Container>
     </footer>

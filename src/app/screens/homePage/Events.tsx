@@ -6,27 +6,30 @@ import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
 import VolunteerActivismOutlinedIcon from "@mui/icons-material/VolunteerActivismOutlined";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { plans, ProjectKindLabel } from "../../../lib/data/plans";
+import { plans } from "../../../lib/data/plans";
+import { localize, TKey } from "../../../lib/i18n";
 import { formatPrice } from "../../../lib/config";
 import "swiper/css";
+import { useT } from "../../hooks/useT";
 
 SwiperCore.use([Autoplay, Navigation, Pagination]);
 
 export default function Events() {
+  const t = useT();
   return (
     <div className={"events-frame"}>
       <Container>
         <Stack className={"events-main"}>
           <Box className="section_head">
             <div>
-              <h2 className="section_title">Projects your orders funded</h2>
-              <p>Where ECOLOOP profit went this year, and what comes next.</p>
+              <h2 className="section_title">{t("events.title")}</h2>
+              <p>{t("events.text")}</p>
             </div>
             <Box className={"prev-next-frame"}>
-              <button className={"swiper-button-prev"} aria-label="Previous">
+              <button className={"swiper-button-prev"} aria-label={t("events.prev")}>
                 <ArrowBackIcon fontSize="small" />
               </button>
-              <button className={"swiper-button-next"} aria-label="Next">
+              <button className={"swiper-button-next"} aria-label={t("events.next")}>
                 <ArrowForwardIcon fontSize="small" />
               </button>
             </Box>
@@ -49,7 +52,8 @@ export default function Events() {
               disableOnInteraction: true,
             }}
           >
-            {plans.map((value, number) => {
+            {plans.map((item, number) => {
+              const value = localize(item);
               return (
                 <SwiperSlide
                   key={number}
@@ -57,16 +61,20 @@ export default function Events() {
                 >
                   <div className="event-tags">
                     <span className={`chip chip_${value.kind}`}>
-                      {ProjectKindLabel[value.kind]}
+                      {t(`kind.${value.kind}` as TKey)}
                     </span>
                     <span className={`event-status status_${value.status}`}>
-                      {value.status === "DONE" ? "Done" : "Upcoming"}
+                      {value.status === "DONE"
+                        ? t("events.done")
+                        : t("events.upcoming")}
                     </span>
                   </div>
                   <strong className="event-title">{value.title}</strong>
                   <p className={"text-desc"}>{value.desc}</p>
                   <p className="event-result">{value.result}</p>
-                  <p className="event-organizator">With {value.author}</p>
+                  <p className="event-organizator">
+                    {t("events.with", { author: value.author })}
+                  </p>
                   <div className={"bott-info"}>
                     <div className={"bott-info-main"}>
                       <CalendarTodayOutlinedIcon />
@@ -78,7 +86,7 @@ export default function Events() {
                     </div>
                     <div className={"bott-info-main event-funded"}>
                       <VolunteerActivismOutlinedIcon />
-                      {formatPrice(value.funded)} from ECOLOOP
+                      {t("events.funded", { amount: formatPrice(value.funded) })}
                     </div>
                   </div>
                 </SwiperSlide>

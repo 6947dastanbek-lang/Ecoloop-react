@@ -23,11 +23,16 @@ import {
   ConditionLabel,
   formatPrice,
   formatQty,
+  packageText,
+  productDesc,
+  productName,
   serverApi,
+  sizeLabel,
   unitRules,
 } from "../../../lib/config";
 import { CartItem } from "../../../lib/types/search";
 import LoopMark from "../../components/loop";
+import { useT } from "../../hooks/useT";
 
 /** REDUX SLICE & SELECTOR */
 const actionDispatch = (dispatch: Dispatch) => ({
@@ -50,6 +55,7 @@ interface ChosenProductProps {
 }
 export default function ChosenProduct(props: ChosenProductProps) {
   const { onAdd } = props;
+  const t = useT();
   const { productId } = useParams<{ productId: string }>();
   const { setStore, setChosenProduct } = actionDispatch(useDispatch());
   const { chosenProduct } = useSelector(chosenProductRetriever);
@@ -101,12 +107,14 @@ export default function ChosenProduct(props: ChosenProductProps) {
   const unitPrice = chosenPackage
     ? chosenPackage.price
     : chosenProduct.productPrice;
-  const quantityLabel = chosenPackage ? "Sets" : "Quantity";
+  const quantityLabel = chosenPackage
+    ? t("chosen.setsTitle")
+    : t("chosen.quantity");
   return (
     <div className={"chosen-product"}>
       <Container className={"product-container"}>
         <Link to="/products" className="back-link">
-          ← All products
+          {t("chosen.back")}
         </Link>
         <Stack className="product-layout">
           <Stack className={"chosen-product-slider"}>
@@ -138,7 +146,7 @@ export default function ChosenProduct(props: ChosenProductProps) {
                     key={index}
                     type="button"
                     className={`thumb-btn${index === activeImage ? " active" : ""}`}
-                    aria-label={`Show photo ${index + 1}`}
+                    aria-label={t("chosen.photo", { n: index + 1 })}
                     aria-current={index === activeImage}
                     onClick={() => mainSwiper?.slideTo(index)}
                   >
@@ -162,26 +170,26 @@ export default function ChosenProduct(props: ChosenProductProps) {
                   {ConditionLabel[chosenProduct.productCondition]}
                 </span>
               </Box>
-              <h1 className={"product-name"}>{chosenProduct?.productName}</h1>
+              <h1 className={"product-name"}>{productName(chosenProduct)}</h1>
               <div className={"product-price"}>
                 {formatPrice(unitPrice)}
                 <span className="price-unit">
                   {chosenPackage
-                    ? ` / ${chosenPackage.size.toLowerCase()} set`
+                    ? t("chosen.perSet", {
+                        size: sizeLabel(chosenPackage.size).toLowerCase(),
+                      })
                     : ` / ${unit.label}`}
                 </span>
               </div>
               <p className={"product-desc"}>
-                {chosenProduct?.productDesc
-                  ? chosenProduct?.productDesc
-                  : "No Description"}
+                {productDesc(chosenProduct) || t("chosen.noDesc")}
               </p>
               <dl className="product-facts">
                 <div>
-                  <dt>In stock</dt>
+                  <dt>{t("chosen.inStock")}</dt>
                   <dd>
                     {chosenPackage
-                      ? `${chosenProduct.productLeftCount} sets`
+                      ? t("chosen.sets", { n: chosenProduct.productLeftCount })
                       : formatQty(
                           chosenProduct.productLeftCount,
                           chosenProduct.productUnit,
@@ -189,7 +197,7 @@ export default function ChosenProduct(props: ChosenProductProps) {
                   </dd>
                 </div>
                 <div>
-                  <dt>Views</dt>
+                  <dt>{t("chosen.views")}</dt>
                   <dd className="product-view">
                     <VisibilityOutlinedIcon fontSize="small" />
                     {chosenProduct?.productViews}
@@ -200,14 +208,13 @@ export default function ChosenProduct(props: ChosenProductProps) {
               <p className="mission-note">
                 <LoopMark size={24} strokeWidth={16} stroke="currentColor" />
                 <span>
-                  30% of what you pay goes to tree planting, farm days for kids
-                  and our donation fund.
+                  {t("chosen.mission")}
                 </span>
               </p>
               {/* ECOLOOP: to'plam o'lchami (texnika) */}
               {packages.length > 0 && (
                 <fieldset className="package-picker">
-                  <legend>Choose a size</legend>
+                  <legend>{t("chosen.chooseSize")}</legend>
                   {packages.map((pkg, index) => (
                     <label
                       key={pkg.size}
@@ -219,8 +226,10 @@ export default function ChosenProduct(props: ChosenProductProps) {
                         checked={index === packageIndex}
                         onChange={() => setPackageIndex(index)}
                       />
-                      <span className="package-size">{pkg.size}</span>
-                      <span className="package-label">{pkg.label}</span>
+                      <span className="package-size">{sizeLabel(pkg.size)}</span>
+                      <span className="package-label">
+                        {packageText(pkg).split(" · ")[1]}
+                      </span>
                       <span className="package-price">
                         {formatPrice(pkg.price)}
                       </span>
@@ -235,7 +244,7 @@ export default function ChosenProduct(props: ChosenProductProps) {
                 <div className="qty-stepper">
                   <button
                     type="button"
-                    aria-label="Decrease quantity"
+                    aria-label={t("basket.decrease")}
                     disabled={quantity <= unit.min}
                     onClick={() => changeQuantity(quantity - unit.step)}
                   >
@@ -259,11 +268,11 @@ export default function ChosenProduct(props: ChosenProductProps) {
                     }}
                   />
                   <span className="qty-unit">
-                    {chosenPackage ? "sets" : unit.label}
+                    {chosenPackage ? t("chosen.setsWord") : unit.label}
                   </span>
                   <button
                     type="button"
-                    aria-label="Increase quantity"
+                    aria-label={t("basket.increase")}
                     disabled={quantity >= maxQuantity}
                     onClick={() => changeQuantity(quantity + unit.step)}
                   >
@@ -272,15 +281,21 @@ export default function ChosenProduct(props: ChosenProductProps) {
                 </div>
                 <span className="qty-hint">
                   {chosenPackage
-                    ? "From 1 set"
-                    : `Minimum ${formatQty(unit.min, chosenProduct.productUnit)}`}
+                    ? t("chosen.fromOneSet")
+                    : t("chosen.minimum", {
+                        qty: formatQty(unit.min, chosenProduct.productUnit),
+                      })}
                 </span>
               </div>
 
               <div className="order-total">
                 <span>
                   {chosenPackage
-                    ? `${quantity} ${chosenPackage.size.toLowerCase()} ${quantity === 1 ? "set" : "sets"} (${chosenPackage.label} each)`
+                    ? t("chosen.setLine", {
+                        n: quantity,
+                        size: sizeLabel(chosenPackage.size).toLowerCase(),
+                        label: packageText(chosenPackage).split(" · ")[1],
+                      })
                     : formatQty(quantity, chosenProduct.productUnit)}{" "}
                   × {formatPrice(unitPrice)}
                 </span>
@@ -293,13 +308,13 @@ export default function ChosenProduct(props: ChosenProductProps) {
                     onAdd({
                       _id: chosenProduct._id,
                       quantity: quantity,
-                      name: chosenProduct.productName,
+                      name: productName(chosenProduct),
                       price: unitPrice,
                       image: chosenProduct.productImages[0],
                       unit: chosenProduct.productUnit,
                       min: unit.min,
                       option: chosenPackage
-                        ? `${chosenPackage.size} · ${chosenPackage.label}`
+                        ? packageText(chosenPackage)
                         : undefined,
                     });
 
@@ -309,7 +324,7 @@ export default function ChosenProduct(props: ChosenProductProps) {
                   size="large"
                   fullWidth
                 >
-                  Add to basket
+                  {t("chosen.add")}
                 </Button>
               </div>
               <div className="store-box">

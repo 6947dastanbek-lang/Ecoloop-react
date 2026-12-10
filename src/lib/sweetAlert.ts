@@ -1,11 +1,13 @@
 /** SweetAlertHandling **/
 import Swal from "sweetalert2";
 import { Messages, formatPrice } from "./config";
+import { tr, TKey } from "./i18n";
+import { en } from "./i18n/en";
 
 // ECOLOOP: standart alert o'rniga sayt uslubidagi markazdagi xabar kartasi
 const ecoToast = (kind: "error" | "success", msg: string, duration: number) =>
   Swal.fire({
-    title: kind === "error" ? "Something needs a fix" : "Done",
+    title: kind === "error" ? tr("alert.errorTitle") : tr("alert.doneTitle"),
     text: msg,
     position: "center",
     showConfirmButton: false,
@@ -19,7 +21,10 @@ const ecoToast = (kind: "error" | "success", msg: string, duration: number) =>
 
 export const sweetErrorHandling = async (err: any) => {
   const error = err.response?.data ?? err;
-  const message = error?.message ?? Messages.error1;
+  const raw: string = error?.message ?? Messages.error1;
+  // ECOLOOP: serverdan kelgan inglizcha xabarni joriy tilga o'giramiz
+  const serverKey = `server.${raw}` as TKey;
+  const message = serverKey in en ? tr(serverKey) : raw;
   await ecoToast("error", message, 3000);
 };
 
@@ -42,7 +47,7 @@ export const sweetConfirm = async (
   title: string,
   text: string,
   confirmText: string,
-  cancelText: string = "Cancel",
+  cancelText: string = tr("alert.cancel"),
 ): Promise<boolean> => {
   const result = await Swal.fire({
     title,
@@ -67,10 +72,10 @@ export const sweetConfirm = async (
 
 // ECOLOOP: to'lovdan keyingi rahmat oynasi — buyurtma summasining 30% qayerga ketishi va +1 eco ball
 const ecoShares = [
-  { label: "Tree planting and clean-ups", share: 15, kind: "events" },
-  { label: "Farm days for kids", share: 9, kind: "kids" },
-  { label: "Donation fund", share: 6, kind: "fund" },
-];
+  { share: 15, kind: "events" },
+  { share: 9, kind: "kids" },
+  { share: 6, kind: "fund" },
+] as const;
 
 export const sweetThankYou = async (orderTotal: number, orderDelivery: number) => {
   const itemsTotal = orderTotal - orderDelivery;
@@ -83,22 +88,22 @@ export const sweetThankYou = async (orderTotal: number, orderDelivery: number) =
   const rows = ecoShares
     .map(
       (s) =>
-        `<li><span class="ty-dot ty-bar_${s.kind}"></span>${s.label}<b>${formatPrice(
+        `<li><span class="ty-dot ty-bar_${s.kind}"></span>${tr(`ty.share.${s.kind}`)}<b>${formatPrice(
           Math.round((itemsTotal * s.share) / 100),
         )}</b></li>`,
     )
     .join("");
 
   await Swal.fire({
-    title: "Thank you, your order is paid",
+    title: tr("ty.title"),
     html: `
-      <p class="ty-lead">We received ${formatPrice(orderTotal)} and are preparing your delivery now.</p>
-      <div class="ty-point"><b>+1</b><span>eco point added to your profile</span></div>
-      <p class="ty-split-title">${formatPrice(ecoTotal)} of your order (30%) goes to eco development</p>
+      <p class="ty-lead">${tr("ty.lead", { amount: formatPrice(orderTotal) })}</p>
+      <div class="ty-point"><b>+1</b><span>${tr("ty.point")}</span></div>
+      <p class="ty-split-title">${tr("ty.split", { amount: formatPrice(ecoTotal) })}</p>
       <div class="ty-bar">${bar}</div>
       <ul class="ty-list">${rows}</ul>
     `,
-    confirmButtonText: "Track my order",
+    confirmButtonText: tr("ty.track"),
     buttonsStyling: false,
     customClass: {
       popup: "eco-dialog eco-thanks",

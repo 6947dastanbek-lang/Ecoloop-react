@@ -15,6 +15,8 @@ import { useGlobals } from "../../hooks/useGlobals";
 import { serverApi } from "../../../lib/config";
 import { Logout } from "@mui/icons-material";
 import LoopMark from "../loop";
+import LangSwitch from "./LangSwitch";
+import { useT } from "../../hooks/useT";
 interface HomeNavbarProps {
   cartItems: CartItem[];
   onAdd: (item: CartItem) => void;
@@ -43,6 +45,7 @@ export default function HomeNavbar(props: HomeNavbarProps) {
     handleLogoutRequest,
   } = props;
   const { authMember } = useGlobals();
+  const t = useT();
 
   return (
     <div className="home-navbar">
@@ -57,33 +60,34 @@ export default function HomeNavbar(props: HomeNavbarProps) {
           <Stack className="links">
             <Box className={"hover-line"}>
               <NavLink to="/" exact activeClassName={"underline"}>
-                Home
+                {t("nav.home")}
               </NavLink>
             </Box>
             <Box className={"hover-line"}>
               <NavLink to="/products" activeClassName={"underline"}>
-                Products
+                {t("nav.products")}
               </NavLink>
             </Box>
             {authMember ? (
               <Box className={"hover-line"}>
                 <NavLink to="/orders" activeClassName={"underline"}>
-                  Orders
+                  {t("nav.orders")}
                 </NavLink>
               </Box>
             ) : null}
             {authMember ? (
               <Box className={"hover-line"}>
                 <NavLink to="/member-page" activeClassName={"underline"}>
-                  My Page
+                  {t("nav.myPage")}
                 </NavLink>
               </Box>
             ) : null}
             <Box className={"hover-line"}>
               <NavLink to="/help" activeClassName={"underline"}>
-                Help
+                {t("nav.help")}
               </NavLink>
             </Box>
+            <LangSwitch />
             <Basket
               cartItems={cartItems}
               onAdd={onAdd}
@@ -99,7 +103,7 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                   className="login-button"
                   onClick={() => setLoginOpen(true)}
                 >
-                  Login
+                  {t("nav.login")}
                 </Button>
               </Box>
             ) : (
@@ -134,7 +138,7 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                 <ListItemIcon>
                   <Logout fontSize="small" />
                 </ListItemIcon>
-                Logout
+                {t("nav.logout")}
               </MenuItem>
             </Menu>
           </Stack>
@@ -142,18 +146,15 @@ export default function HomeNavbar(props: HomeNavbarProps) {
         <Stack className={"header-frame"}>
           <Stack className={"detail"}>
             <Box className={"head-main-txt"}>
-              Wholesale from our farm. 30% goes back to the planet.
+              {t("hero.title")}
             </Box>
             <Box className={"wel-txt"}>
-              EcoLoop runs two companies. Eco Agro Farm sells milk, silage and
-              organic fertilizer in bulk, and Eco Tech equips farms with
-              vertical towers, spraying drones, milking systems and
-              irrigation. 30% of all revenue goes to eco development.
+              {t("hero.text")}
             </Box>
             {/* ECOLOOP: foyda qayerga ketishini ko'rsatadigan chiziq */}
             <Box className={"profit-split"}>
               <span className={"profit-split-title"}>
-                Where every ₩100,000 you spend goes
+                {t("hero.splitTitle")}
               </span>
               <div className={"profit-bar"} aria-hidden="true">
                 <span className={"profit-business"} style={{ flex: 70 }} />
@@ -163,16 +164,16 @@ export default function HomeNavbar(props: HomeNavbarProps) {
               </div>
               <ul className={"profit-legend"}>
                 <li className={"profit-business"}>
-                  <b>₩70,000</b> runs the farm and the lab
+                  <b>₩70,000</b> {t("hero.split.business")}
                 </li>
                 <li className={"profit-events"}>
-                  <b>₩15,000</b> tree planting and clean-ups
+                  <b>₩15,000</b> {t("hero.split.events")}
                 </li>
                 <li className={"profit-partners"}>
-                  <b>₩9,000</b> farm days for kids
+                  <b>₩9,000</b> {t("hero.split.kids")}
                 </li>
                 <li className={"profit-charity"}>
-                  <b>₩6,000</b> donation fund
+                  <b>₩6,000</b> {t("hero.split.fund")}
                 </li>
               </ul>
             </Box>
@@ -183,11 +184,11 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                   className={"signup-button"}
                   onClick={() => setSignupOpen(true)}
                 >
-                  Create an account
+                  {t("hero.signup")}
                 </Button>
               ) : null}
               <NavLink to="/products" className={"browse-link"}>
-                Browse products
+                {t("hero.browse")}
               </NavLink>
             </Box>
           </Stack>
@@ -200,10 +201,10 @@ export default function HomeNavbar(props: HomeNavbarProps) {
               animated
             />
             <ul className={"loop-legend"}>
-              <li className="chip chip_DAIRY">Milk &amp; dairy</li>
-              <li className="chip chip_FEED">Silage & feed</li>
-              <li className="chip chip_FERTILIZER">Organic fertilizer</li>
-              <li className="chip chip_FARM_TECH">Farm tech</li>
+              <li className="chip chip_DAIRY">{t("category.DAIRY")}</li>
+              <li className="chip chip_FEED">{t("category.FEED")}</li>
+              <li className="chip chip_FERTILIZER">{t("category.FERTILIZER")}</li>
+              <li className="chip chip_FARM_TECH">{t("category.FARM_TECH")}</li>
             </ul>
           </Box>
         </Stack>

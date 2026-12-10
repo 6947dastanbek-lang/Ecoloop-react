@@ -6,7 +6,14 @@ import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
 import { retrieveNewProducts } from "./selector";
 import { Product } from "../../../lib/types/product";
-import { ConditionLabel, formatPrice, serverApi } from "../../../lib/config";
+import {
+  ConditionLabel,
+  formatPrice,
+  productDesc,
+  productName,
+  serverApi,
+} from "../../../lib/config";
+import { useT } from "../../hooks/useT";
 //**REDUX SLICE & SELECTOR **/
 
 const newProductsRetrieve = createSelector(
@@ -18,14 +25,15 @@ const newProductsRetrieve = createSelector(
 );
 export default function NewProducts() {
   const { newProducts } = useSelector(newProductsRetrieve);
+  const t = useT();
   return (
     <div className={"new-products-frame"}>
       <Container>
         <Stack className={"main"}>
           <Box className="section_head">
             <div>
-              <h2 className="section_title">Just arrived</h2>
-              <p>The newest additions to the shelves.</p>
+              <h2 className="section_title">{t("new.title")}</h2>
+              <p>{t("new.text")}</p>
             </div>
           </Box>
 
@@ -41,8 +49,8 @@ export default function NewProducts() {
                   >
                     <img src={imagePath} alt="" />
                     <div className="new-text">
-                      <span className="title">{product.productName}</span>
-                      <span className="desc">{product.productDesc}</span>
+                      <span className="title">{productName(product)}</span>
+                      <span className="desc">{productDesc(product)}</span>
                     </div>
                     <span className="new-condition">
                       {ConditionLabel[product.productCondition]}
@@ -54,7 +62,7 @@ export default function NewProducts() {
                 );
               })
             ) : (
-              <Box className={"no-data"}>New products are not available!</Box>
+              <Box className={"no-data"}>{t("new.empty")}</Box>
             )}
           </Stack>
         </Stack>

@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import { Member } from "../../lib/types/member";
+import { Lang } from "../../lib/i18n";
 
 interface GlobalInterface {
   authMember: Member | null;
@@ -7,6 +8,9 @@ interface GlobalInterface {
   //  (DEFINE)] orderBuilder: Buyurtmalar o'zgarganda sahifani avto-yangilash uchun state
   orderBuilder: Date;
   setOrderBuilder: (input: Date) => void;
+  // ECOLOOP: sayt tili (en / ko)
+  lang: Lang;
+  setLang: (lang: Lang) => void;
 }
 
 export const GlobalContext = createContext<GlobalInterface | undefined>(

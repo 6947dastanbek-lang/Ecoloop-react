@@ -8,9 +8,15 @@ import TaskAltOutlinedIcon from "@mui/icons-material/TaskAltOutlined";
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
 import { retrieveFinishedOrders } from "./selector";
-import { formatPrice, formatQty, serverApi } from "../../../lib/config";
+import {
+  formatPrice,
+  formatQty,
+  productName,
+  serverApi,
+} from "../../../lib/config";
 import { Order, OrderItem } from "../../../lib/types/order";
 import { Product } from "../../../lib/types/product";
+import { useT } from "../../hooks/useT";
 
 /** REDUX SLICE & SELECTOR **/
 const finishedOrdersRetriever = createSelector(
@@ -19,6 +25,7 @@ const finishedOrdersRetriever = createSelector(
 );
 export default function FinishedOrders() {
   const { finishedOrders } = useSelector(finishedOrdersRetriever);
+  const t = useT();
 
   return (
     <TabPanel value={"3"} sx={{ px: 0, pt: "20px", pb: 0 }}>
@@ -41,7 +48,7 @@ export default function FinishedOrders() {
                         alt=""
                       />
                       <p className={"title-product"}>
-                        {product.productName}
+                        {productName(product)}
                         {item.itemOption && (
                           <span className="order-option">{item.itemOption}</span>
                         )}
@@ -63,19 +70,19 @@ export default function FinishedOrders() {
               <Box className={"total-price-box"}>
                 <Box className={"box-total"}>
                   <span>
-                    Products{" "}
+                    {t("orders.products")}{" "}
                     <b>{formatPrice(order.orderTotal - order.orderDelivery)}</b>
                   </span>
                   <span>
-                    Delivery <b>{formatPrice(order.orderDelivery)}</b>
+                    {t("orders.delivery")} <b>{formatPrice(order.orderDelivery)}</b>
                   </span>
                   <span className="grand">
-                    Total <b>{formatPrice(order.orderTotal)}</b>
+                    {t("orders.total")} <b>{formatPrice(order.orderTotal)}</b>
                   </span>
                 </Box>
                 <Box className="order-actions">
                   <span className="order-eco-note">
-                    Thanks — this order helped fund eco projects
+                    {t("orders.thanks")}
                   </span>
                 </Box>
               </Box>
@@ -87,8 +94,8 @@ export default function FinishedOrders() {
           (finishedOrders.length == 0 && (
             <OrdersEmpty
               icon={<TaskAltOutlinedIcon />}
-              title="No delivered orders yet"
-              text="Every delivered order helps fund eco projects. They will be listed here."
+              title={t("orders.noDelivered")}
+              text={t("orders.noDeliveredText")}
             />
           ))}
       </Stack>

@@ -12,9 +12,11 @@ import { useGlobals } from "../../hooks/useGlobals";
 import { useHistory } from "react-router-dom";
 import { serverApi } from "../../../lib/config";
 import { MemberType } from "../../../lib/enums/member.enum";
+import { useT } from "../../hooks/useT";
 
 export default function UserPage() {
   const { authMember } = useGlobals();
+  const t = useT();
   const history = useHistory();
   if (!authMember) history.push("/");
   return (
@@ -22,11 +24,11 @@ export default function UserPage() {
       <Container>
         <Stack className={"my-page-frame"}>
           <Stack className={"my-page-left"}>
-            <h1 className={"menu-name"}>My page</h1>
+            <h1 className={"menu-name"}>{t("user.title")}</h1>
             <Box className={"menu-content"}>
               <div className={"settings-head"}>
-                <h2>Edit profile</h2>
-                <p>Your name and address are used for orders and delivery.</p>
+                <h2>{t("user.edit")}</h2>
+                <p>{t("user.editText")}</p>
               </div>
               <Settings />
             </Box>
@@ -54,8 +56,8 @@ export default function UserPage() {
                 <strong>{authMember?.memberNick}</strong>
                 <span className={"profile-role"}>
                   {authMember?.memberType === MemberType.STORE
-                    ? "Store"
-                    : "Member"}
+                    ? t("orders.store")
+                    : t("orders.member")}
                 </span>
               </div>
               <div className={"profile-points"}>
@@ -63,8 +65,7 @@ export default function UserPage() {
                   {authMember?.memberPoints ?? 0}
                 </span>
                 <span>
-                  eco points earned. Every paid order adds one and helps fund
-                  eco projects.
+                  {t("user.pointsText")}
                 </span>
               </div>
               <ul className={"profile-facts"}>
@@ -72,13 +73,13 @@ export default function UserPage() {
                   <InfoOutlinedIcon fontSize="small" />
                   {authMember?.memberDesc
                     ? authMember.memberDesc
-                    : "Tell others a little about you"}
+                    : t("user.noDesc")}
                 </li>
                 <li>
                   <PlaceOutlinedIcon fontSize="small" />
                   {authMember?.memberAddress
                     ? authMember.memberAddress
-                    : "No delivery address yet"}
+                    : t("user.noAddress")}
                 </li>
               </ul>
               <Box className={"profile-social"}>

@@ -11,9 +11,11 @@ import {
   sweetErrorHandling,
   sweetTopSmallSuccessAlert,
 } from "../../../lib/sweetAlert";
+import { useT } from "../../hooks/useT";
 
 export function Settings() {
   const { authMember, setAuthMember } = useGlobals();
+  const t = useT();
   const [memberImage, setMemberImage] = useState<string>(
     authMember?.memberImage
       ? `${serverApi}/${authMember.memberImage}`
@@ -66,7 +68,7 @@ export function Settings() {
       const result = await member.updateMember(memberUpdateInput);
       setAuthMember(result);
 
-      await sweetTopSmallSuccessAlert("Modified successfully!", 700);
+      await sweetTopSmallSuccessAlert(t("settings.saved"), 700);
     } catch (err) {
       console.log(err);
       sweetErrorHandling(err).then();
@@ -93,8 +95,8 @@ export function Settings() {
       <Box className={"member-media-frame"}>
         <img src={memberImage} className={"mb-image"} alt="" />
         <div className={"media-change-box"}>
-          <span>Profile photo</span>
-          <p>JPG, JPEG or PNG</p>
+          <span>{t("settings.photo")}</span>
+          <p>{t("settings.formats")}</p>
           <Button
             component="label"
             variant="outlined"
@@ -102,14 +104,14 @@ export function Settings() {
             startIcon={<CloudUploadOutlinedIcon />}
             onChange={handleImageViewer}
           >
-            Upload
+            {t("settings.upload")}
             <input type="file" hidden />
           </Button>
         </div>
       </Box>
       <Box className={"input-frame"}>
         <div className={"long-input"}>
-          <label className={"spec-label"}>Username</label>
+          <label className={"spec-label"}>{t("settings.username")}</label>
           <input
             className={"spec-input mb-nick"}
             type="text"
@@ -122,25 +124,25 @@ export function Settings() {
       </Box>
       <Box className={"input-frame"}>
         <div className={"short-input"}>
-          <label className={"spec-label"}>Phone</label>
+          <label className={"spec-label"}>{t("settings.phone")}</label>
           <input
             className={"spec-input mb-phone"}
             type="text"
-            placeholder={authMember?.memberPhone ?? "no phone"}
+            placeholder={authMember?.memberPhone ?? t("settings.noPhone")}
             value={memberUpdateInput.memberPhone}
             name="memberPhone"
             onChange={memberPhoneHandler}
           />
         </div>
         <div className={"short-input"}>
-          <label className={"spec-label"}>Delivery address</label>
+          <label className={"spec-label"}>{t("settings.address")}</label>
           <input
             className={"spec-input  mb-address"}
             type="text"
             placeholder={
               authMember?.memberAddress
                 ? authMember.memberAddress
-                : "no address"
+                : t("settings.noAddress")
             }
             value={memberUpdateInput.memberAddress}
             name="memberAddress"
@@ -150,11 +152,11 @@ export function Settings() {
       </Box>
       <Box className={"input-frame"}>
         <div className={"long-input"}>
-          <label className={"spec-label"}>About you</label>
+          <label className={"spec-label"}>{t("settings.about")}</label>
           <textarea
             className={"spec-textarea mb-description"}
             placeholder={
-              authMember?.memberDesc ? authMember.memberDesc : "no description"
+              authMember?.memberDesc ? authMember.memberDesc : t("settings.noDesc")
             }
             value={memberUpdateInput.memberDesc}
             name="memberDesc"
@@ -164,7 +166,7 @@ export function Settings() {
       </Box>
       <Box className={"save-box"}>
         <Button variant={"contained"} onClick={handleSubmitButton}>
-          Save changes
+          {t("settings.save")}
         </Button>
       </Box>
     </Box>

@@ -44,6 +44,39 @@
   color: var(--ink);
   background: var(--moss_light);
 }
+/* ECOLOOP: til tanlash — EN | 한국어 */
+.lang-switch {
+  display: inline-flex;
+  margin: 0 4px 0 8px;
+  padding: 3px;
+  border: 1px solid rgba(184, 198, 188, 0.35);
+  border-radius: 999px;
+}
+.lang-switch button {
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #b8c6bc;
+  font: 500 13px/1 var(--font_body);
+  cursor: pointer;
+}
+.lang-switch button:hover {
+  color: #fff;
+}
+.lang-switch button[aria-pressed="true"] {
+  background: #e3ebe5;
+  color: var(--ink);
+}
+.lang-switch button:focus-visible {
+  outline: 2px solid var(--moss_light);
+  outline-offset: 2px;
+}
+/* koreyscha matnda so'zlar bo'linmasin */
+html[lang="ko"] body {
+  word-break: keep-all;
+}
+
 .login-button.MuiButton-root {
   margin-left: 8px;
   background: #fff;

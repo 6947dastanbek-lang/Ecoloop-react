@@ -18,6 +18,7 @@ import "../../../css/order.css";
 import { useHistory } from "react-router-dom";
 import { serverApi } from "../../../lib/config";
 import { MemberType } from "../../../lib/enums/member.enum";
+import { useT } from "../../hooks/useT";
 
 // ECOLOOP: karta raqamini 4 tadan guruhlash, muddatni MM/YY ko'rinishiga keltirish
 const formatCardNumber = (raw: string) =>
@@ -43,6 +44,7 @@ export default function OrdersPage() {
   const { setPausedOrders, setProcessOrders, setFinishedOrders } =
     actionDispatch(useDispatch());
   const { orderBuilder, authMember } = useGlobals();
+  const t = useT();
   const history = useHistory();
 
   const [value, setValue] = useState("1");
@@ -82,18 +84,18 @@ export default function OrdersPage() {
     <div className={"order-page"}>
       <Container className="order-container">
         <Stack className={"order-left"}>
-          <h1 className="page-title">My orders</h1>
+          <h1 className="page-title">{t("orders.title")}</h1>
           <TabContext value={value}>
             <Box className={"order-nav-frame"}>
               <Tabs
                 value={value}
                 onChange={handleChange}
-                aria-label="Order status"
+                aria-label={t("orders.status")}
                 className={"table_list"}
               >
-                <Tab label="Unpaid" value={"1"} />
-                <Tab label="On the way" value={"2"} />
-                <Tab label="Delivered" value={"3"} />
+                <Tab label={t("orders.tab.unpaid")} value={"1"} />
+                <Tab label={t("orders.tab.way")} value={"2"} />
+                <Tab label={t("orders.tab.delivered")} value={"3"} />
               </Tabs>
             </Box>
             <Stack className={"order-main-content"}>
@@ -122,29 +124,29 @@ export default function OrdersPage() {
                 </span>
                 <span className={"order-user-prof"}>
                   {authMember?.memberType === MemberType.STORE
-                    ? "Store"
-                    : "Member"}
+                    ? t("orders.store")
+                    : t("orders.member")}
                 </span>
               </div>
             </Box>
             <dl className={"member-facts"}>
               <div>
-                <dt>Eco points</dt>
+                <dt>{t("orders.points")}</dt>
                 <dd className={"points"}>{authMember?.memberPoints ?? 0}</dd>
               </div>
               <div>
-                <dt>Delivery to</dt>
+                <dt>{t("orders.deliveryTo")}</dt>
                 <dd>
                   {authMember?.memberAddress
                     ? authMember.memberAddress
-                    : "Add an address on My Page"}
+                    : t("orders.addAddress")}
                 </dd>
               </div>
             </dl>
           </Box>
 
           <Box className={"order-payment-box"}>
-            <h3>Payment card</h3>
+            <h3>{t("orders.card")}</h3>
             {/* ECOLOOP: kiritilgan ma'lumot kartada darhol ko'rinadi */}
             <div className={"card-preview"} aria-hidden="true">
               <div className={"card-top"}>
@@ -155,13 +157,13 @@ export default function OrdersPage() {
                 {cardNumber || "•••• •••• •••• ••••"}
               </div>
               <div className={"card-bottom"}>
-                <span>{cardName || authMember?.memberNick || "Your name"}</span>
+                <span>{cardName || authMember?.memberNick || t("orders.yourName")}</span>
                 <span>{cardExpiry || "MM/YY"}</span>
               </div>
             </div>
             <Stack spacing={1.5}>
               <TextField
-                placeholder="Card number"
+                placeholder={t("orders.cardNumber")}
                 variant="outlined"
                 size="small"
                 fullWidth
@@ -172,7 +174,7 @@ export default function OrdersPage() {
                 inputProps={{
                   maxLength: 19,
                   inputMode: "numeric",
-                  "aria-label": "Card number",
+                  "aria-label": t("orders.cardNumber"),
                 }}
               />
               <Stack direction="row" spacing={1.5}>
@@ -186,7 +188,7 @@ export default function OrdersPage() {
                   inputProps={{
                     maxLength: 5,
                     inputMode: "numeric",
-                    "aria-label": "Expiry date",
+                    "aria-label": t("orders.expiry"),
                   }}
                 />
                 <TextField
@@ -202,17 +204,17 @@ export default function OrdersPage() {
                 />
               </Stack>
               <TextField
-                placeholder="Name on card"
+                placeholder={t("orders.nameOnCard")}
                 variant="outlined"
                 size="small"
                 fullWidth
                 value={cardName}
                 onChange={(e) => setCardName(e.target.value)}
-                inputProps={{ "aria-label": "Name on card" }}
+                inputProps={{ "aria-label": t("orders.nameOnCard") }}
               />
             </Stack>
             <Box className={"user-media-box"}>
-              <span>We accept</span>
+              <span>{t("orders.accept")}</span>
               <img src="/icons/visa-card.svg" alt="Visa" />
               <img src="/icons/master-card.svg" alt="Mastercard" />
               <img src="/icons/paypal-card.svg" alt="PayPal" />

@@ -9,7 +9,13 @@ import ReceiptLongOutlinedIcon from "@mui/icons-material/ReceiptLongOutlined";
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
 import { retrievePausedOrders } from "./selector";
-import { formatPrice, formatQty, Messages, serverApi } from "../../../lib/config";
+import {
+  Messages,
+  formatPrice,
+  formatQty,
+  productName,
+  serverApi,
+} from "../../../lib/config";
 import { Order, OrderItem, OrderUpdateInput } from "../../../lib/types/order";
 import { Product } from "../../../lib/types/product";
 import { useGlobals } from "../../hooks/useGlobals";
@@ -21,6 +27,7 @@ import {
   sweetThankYou,
 } from "../../../lib/sweetAlert";
 import { T } from "../../../lib/types/common";
+import { useT } from "../../hooks/useT";
 
 /** REDUX SLICE & SELECTOR **/
 const pausedOrdersRetriever = createSelector(
@@ -34,6 +41,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
   const { setValue } = props;
   const { authMember, setOrderBuilder } = useGlobals();
   const { pausedOrders } = useSelector(pausedOrdersRetriever);
+  const t = useT();
 
   /** HANDLERS **/
 
@@ -49,10 +57,10 @@ export default function PausedOrders(props: PausedOrdersProps) {
       };
 
       const confirmation = await sweetConfirm(
-        "Cancel this order?",
-        "The items go back on the shelf. You can order them again any time.",
-        "Cancel order",
-        "Keep order",
+        t("orders.cancelQ"),
+        t("orders.cancelText"),
+        t("orders.cancelYes"),
+        t("orders.cancelNo"),
       );
       if (confirmation) {
         const order = new OrderService();
@@ -78,9 +86,9 @@ export default function PausedOrders(props: PausedOrdersProps) {
       const paidOrder = pausedOrders.find((ele: Order) => ele._id === orderId);
 
       const confirmation = await sweetConfirm(
-        "Pay for this order?",
-        "30% of this order goes to tree planting, farm days for kids and our donation fund.",
-        "Pay now",
+        t("orders.payQ"),
+        t("orders.payText"),
+        t("orders.payNow"),
       );
 
       if (confirmation) {
@@ -119,7 +127,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
                         alt=""
                       />
                       <p className={"title-product"}>
-                        {product.productName}
+                        {productName(product)}
                         {item.itemOption && (
                           <span className="order-option">{item.itemOption}</span>
                         )}
@@ -141,14 +149,14 @@ export default function PausedOrders(props: PausedOrdersProps) {
               <Box className={"total-price-box"}>
                 <Box className={"box-total"}>
                   <span>
-                    Products{" "}
+                    {t("orders.products")}{" "}
                     <b>{formatPrice(order.orderTotal - order.orderDelivery)}</b>
                   </span>
                   <span>
-                    Delivery <b>{formatPrice(order.orderDelivery)}</b>
+                    {t("orders.delivery")} <b>{formatPrice(order.orderDelivery)}</b>
                   </span>
                   <span className="grand">
-                    Total <b>{formatPrice(order.orderTotal)}</b>
+                    {t("orders.total")} <b>{formatPrice(order.orderTotal)}</b>
                   </span>
                 </Box>
                 <Box className="order-actions">
@@ -159,7 +167,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
                     className={"cancel-button"}
                     onClick={deleteOrderHandler}
                   >
-                    Cancel
+                    {t("orders.cancel")}
                   </Button>
 
                   <Button
@@ -168,7 +176,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
                     className={"pay-button"}
                     onClick={processOrderHandler}
                   >
-                    Pay now
+                    {t("orders.payNow")}
                   </Button>
                 </Box>
               </Box>
@@ -180,8 +188,8 @@ export default function PausedOrders(props: PausedOrdersProps) {
           (pausedOrders.length == 0 && (
             <OrdersEmpty
               icon={<ReceiptLongOutlinedIcon />}
-              title="No orders yet"
-              text="Orders you place from the basket wait here until you pay."
+              title={t("orders.noOrders")}
+              text={t("orders.noOrdersText")}
               showShopLink
             />
           ))}

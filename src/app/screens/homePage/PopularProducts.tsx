@@ -7,7 +7,8 @@ import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
 import { retrievePopularProducts } from "./selector";
 import { Product } from "../../../lib/types/product";
-import { formatPrice, serverApi } from "../../../lib/config";
+import { formatPrice, serverApi, productName } from "../../../lib/config";
+import { useT } from "../../hooks/useT";
 //**REDUX SLICE & SELECTOR **/
 
 const popularProductsRetrieve = createSelector(
@@ -19,17 +20,18 @@ const popularProductsRetrieve = createSelector(
 
 export default function PopularProducts() {
   const { popularProducts } = useSelector(popularProductsRetrieve);
+  const t = useT();
   return (
     <div className="popular-products-frame">
       <Container>
         <Stack className="popular-section">
           <Box className="section_head">
             <div>
-              <h2 className="section_title">Most viewed</h2>
-              <p>What people keep coming back to look at.</p>
+              <h2 className="section_title">{t("popular.title")}</h2>
+              <p>{t("popular.text")}</p>
             </div>
             <Link className="section_link" to="/products">
-              See all products
+              {t("popular.seeAll")}
             </Link>
           </Box>
 
@@ -47,7 +49,7 @@ export default function PopularProducts() {
                       <img src={imagePath} alt="" />
                     </div>
                     <div className="product-body">
-                      <span className="product-title">{ele.productName}</span>
+                      <span className="product-title">{productName(ele)}</span>
                       <div className="product-meta">
                         <span className="product-price">
                           {formatPrice(ele.productPrice)}
@@ -62,7 +64,7 @@ export default function PopularProducts() {
                 );
               })
             ) : (
-              <Box className="no-data">Popular products are not available!</Box>
+              <Box className="no-data">{t("popular.empty")}</Box>
             )}
           </Stack>
         </Stack>

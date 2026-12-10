@@ -10,7 +10,13 @@ import moment from "moment";
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
 import { retrieveProcessOrders } from "./selector";
-import { formatPrice, formatQty, Messages, serverApi } from "../../../lib/config";
+import {
+  Messages,
+  formatPrice,
+  formatQty,
+  productName,
+  serverApi,
+} from "../../../lib/config";
 import { Order, OrderItem, OrderUpdateInput } from "../../../lib/types/order";
 import { Product } from "../../../lib/types/product";
 import { useGlobals } from "../../hooks/useGlobals";
@@ -18,6 +24,7 @@ import { OrderStatus } from "../../../lib/enums/order.enum";
 import OrderService from "../../services/OrderService";
 import { sweetConfirm, sweetErrorHandling } from "../../../lib/sweetAlert";
 import { T } from "../../../lib/types/common";
+import { useT } from "../../hooks/useT";
 
 /** REDUX SLICE & SELECTOR **/
 const processOrdersRetriever = createSelector(
@@ -31,6 +38,7 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
   const { setValue } = props;
   const { authMember, setOrderBuilder } = useGlobals();
   const { processOrders } = useSelector(processOrdersRetriever);
+  const t = useT();
 
   /** HANDLERS **/
   // (CALL)] finishOrderHandler: Buyurtmani qabul qilib yakunlash (FINISH), tabni o'zgartirish va orderBuilder ni yangilash
@@ -45,10 +53,10 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
       };
 
       const confirmation = await sweetConfirm(
-        "Did your order arrive?",
-        "We will move it to finished orders.",
-        "Yes, it arrived",
-        "Not yet",
+        t("orders.arrivedQ"),
+        t("orders.arrivedText"),
+        t("orders.arrivedYes"),
+        t("orders.arrivedNo"),
       );
 
       if (confirmation) {
@@ -83,7 +91,7 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
                         alt=""
                       />
                       <p className={"title-product"}>
-                        {product.productName}
+                        {productName(product)}
                         {item.itemOption && (
                           <span className="order-option">{item.itemOption}</span>
                         )}
@@ -105,19 +113,21 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
               <Box className={"total-price-box"}>
                 <Box className={"box-total"}>
                   <span>
-                    Products{" "}
+                    {t("orders.products")}{" "}
                     <b>{formatPrice(order.orderTotal - order.orderDelivery)}</b>
                   </span>
                   <span>
-                    Delivery <b>{formatPrice(order.orderDelivery)}</b>
+                    {t("orders.delivery")} <b>{formatPrice(order.orderDelivery)}</b>
                   </span>
                   <span className="grand">
-                    Total <b>{formatPrice(order.orderTotal)}</b>
+                    {t("orders.total")} <b>{formatPrice(order.orderTotal)}</b>
                   </span>
                 </Box>
                 <Box className="order-actions">
                   <span className={"data-compl"}>
-                    Paid {moment(order.updatedAt).format("YY-MM-DD HH:mm")}
+                    {t("orders.paidAt", {
+                      date: moment(order.updatedAt).format("YY-MM-DD HH:mm"),
+                    })}
                   </span>
                   <Button
                     value={order._id}
@@ -126,7 +136,7 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
                     className={"verify-button"}
                     onClick={finishOrderHandler}
                   >
-                    I received it
+                    {t("orders.received")}
                   </Button>
                 </Box>
               </Box>
@@ -138,8 +148,8 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
           (processOrders.length == 0 && (
             <OrdersEmpty
               icon={<LocalShippingOutlinedIcon />}
-              title="Nothing on the way"
-              text="Paid orders show here until you confirm they arrived."
+              title={t("orders.nothingWay")}
+              text={t("orders.nothingWayText")}
             />
           ))}
       </Stack>

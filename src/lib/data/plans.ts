@@ -10,6 +10,14 @@ export const plans = [
     funded: 8400000,
     status: "DONE",
     kind: "TREES",
+    ko: {
+      title: "맹그로브 복원",
+      desc: "우기마다 침수되는 해안에 지역 주민들이 맹그로브를 다시 심었습니다.",
+      result: "맹그로브 3,200그루 식재",
+      author: "Coastal Roots Collective",
+      date: "2026년 10월",
+      location: "인도네시아 드막",
+    },
   },
   {
     title: "Han River clean-up",
@@ -21,6 +29,14 @@ export const plans = [
     funded: 2100000,
     status: "DONE",
     kind: "CLEANUP",
+    ko: {
+      title: "한강 정화 활동",
+      desc: "ECOLOOP 고객들과 함께 세 번의 토요일 동안 한강변을 정화했습니다.",
+      result: "쓰레기 1,240kg 수거",
+      author: "ECOLOOP 자원봉사단",
+      date: "2026년 11월",
+      location: "대한민국 서울",
+    },
   },
   {
     title: "School garden kits",
@@ -32,6 +48,14 @@ export const plans = [
     funded: 5600000,
     status: "DONE",
     kind: "COMMUNITY",
+    ko: {
+      title: "학교 텃밭 키트",
+      desc: "학생들이 학교에서 작물을 기를 수 있도록 씨앗, 도구, 빗물통을 지원했습니다.",
+      result: "학교 텃밭 18곳 조성",
+      author: "Green Desk Foundation",
+      date: "2026년 9월",
+      location: "케냐 나이로비",
+    },
   },
   {
     title: "Clean water filters",
@@ -43,6 +67,14 @@ export const plans = [
     funded: 4500000,
     status: "DONE",
     kind: "CHARITY",
+    ko: {
+      title: "깨끗한 물 필터",
+      desc: "안전한 수돗물이 없는 마을에 가정용 정수 필터를 기부했습니다.",
+      result: "600가구 지원",
+      author: "Water for Villages Fund",
+      date: "2026년 8월",
+      location: "인도 라자스탄",
+    },
   },
   {
     title: "Beach clean-up week",
@@ -54,6 +86,14 @@ export const plans = [
     funded: 3900000,
     status: "UPCOMING",
     kind: "CLEANUP",
+    ko: {
+      title: "해변 정화 주간",
+      desc: "지역 학교와 함께 일주일 동안 매일 해변을 정화하고 플라스틱을 분류합니다.",
+      result: "목표: 플라스틱 2톤",
+      author: "Blue Shore Volunteers",
+      date: "2027년 1월",
+      location: "베트남 다낭",
+    },
   },
   {
     title: "Forest after the wildfire",
@@ -65,12 +105,14 @@ export const plans = [
     funded: 6000000,
     status: "UPCOMING",
     kind: "TREES",
+    ko: {
+      title: "산불 이후의 숲",
+      desc: "2025년 산불로 탄 언덕에 토종 소나무와 참나무를 다시 심습니다.",
+      result: "목표: 묘목 5,000그루",
+      author: "Forest Again Korea",
+      date: "2027년 3월",
+      location: "대한민국 안동",
+    },
   },
 ];
 
-export const ProjectKindLabel: Record<string, string> = {
-  TREES: "Tree planting",
-  CLEANUP: "Clean-up",
-  COMMUNITY: "Community",
-  CHARITY: "Charity",
-};

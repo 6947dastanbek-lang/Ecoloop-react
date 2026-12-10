@@ -9,6 +9,7 @@ export interface ProductPackage {
   size: string;
   label: string;
   price: number;
+  labelKo?: string; // ECOLOOP: koreyscha tavsif
 }
 
 export interface Product {
@@ -23,6 +24,9 @@ export interface Product {
   productMinQty?: number;
   productPackages?: ProductPackage[];
   productDesc?: string;
+  // ECOLOOP: koreyscha nom va tavsif
+  productNameKo?: string;
+  productDescKo?: string;
   productImages: string[];
   productViews: number;
   createdAt: Date;

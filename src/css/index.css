@@ -15,8 +15,8 @@
   --plum: #8a4fa3;
   --alert: #c2412d;
 
-  --font_display: "Bricolage Grotesque", "Helvetica Neue", sans-serif;
-  --font_body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font_display: "Bricolage Grotesque", "IBM Plex Sans KR", "Helvetica Neue", sans-serif;
+  --font_body: "IBM Plex Sans", "IBM Plex Sans KR", "Helvetica Neue", Arial, sans-serif;
 
   --radius_s: 8px;
   --radius_m: 14px;

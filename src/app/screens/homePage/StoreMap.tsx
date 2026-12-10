@@ -1,15 +1,17 @@
 import React from "react";
 import { Box, Container, Stack } from "@mui/material";
+import { useT } from "../../hooks/useT";
 
 export default function StoreMap() {
+  const t = useT();
   return (
     <div className={"address"}>
       <Container>
         <Stack className={"address-area"}>
           <Box className="section_head">
             <div>
-              <h2 className="section_title">Visit the store</h2>
-              <p>Seongsu-dong, Seongdong-gu, Seoul · open daily 10:00–20:00</p>
+              <h2 className="section_title">{t("visit.title")}</h2>
+              <p>{t("visit.text")}</p>
             </div>
           </Box>
           <iframe

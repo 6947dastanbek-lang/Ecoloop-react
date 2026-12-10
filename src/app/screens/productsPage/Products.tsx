@@ -26,11 +26,15 @@ import {
   ConditionLabel,
   formatPrice,
   formatQty,
+  packageText,
+  productName,
   serverApi,
+  sizeLabel,
   unitRules,
 } from "../../../lib/config";
 import { useHistory } from "react-router-dom";
 import { CartItem } from "../../../lib/types/search";
+import { useT } from "../../hooks/useT";
 /** REDUX SLICE & SELECTOR */
 const actionDispatch = (dispatch: Dispatch) => ({
   setProducts: (data: Product[]) => dispatch(setProducts(data)),
@@ -43,27 +47,11 @@ interface ProductsProps {
 }
 // ECOLOOP: Burak dagi "Family Brands" o'rniga EcoLoop ning ishlab chiqarish bo'limlari
 const makers = [
-  {
-    name: "Eco Agro Farm · Dairy",
-    note: "240 Holstein cows, milked twice a day and cooled within an hour",
-    category: ProductCategory.DAIRY,
-  },
-  {
-    name: "Eco Agro Farm · Fields",
-    note: "Corn silage and alfalfa from 180 hectares of our own fields",
-    category: ProductCategory.FEED,
-  },
-  {
-    name: "Eco Agro Farm · Compost yard",
-    note: "Worm compost and pellets made from the farm's own manure",
-    category: ProductCategory.FERTILIZER,
-  },
-  {
-    name: "Eco Tech · Seoul lab",
-    note: "Towers, drones, milking systems and irrigation, installed by our engineers",
-    category: ProductCategory.FARM_TECH,
-  },
-];
+  { key: "dairy", category: ProductCategory.DAIRY },
+  { key: "fields", category: ProductCategory.FEED },
+  { key: "compost", category: ProductCategory.FERTILIZER },
+  { key: "lab", category: ProductCategory.FARM_TECH },
+] as const;
 const categories = [
   ProductCategory.DAIRY,
   ProductCategory.FEED,
@@ -73,6 +61,7 @@ const categories = [
 export default function Products(props: ProductsProps) {
   const { onAdd } = props;
   const { setProducts } = actionDispatch(useDispatch());
+  const t = useT();
   const { products } = useSelector(productsRetriever);
   // ECOLOOP: tanlangan kategoriya/sort/sahifa mahsulotdan qaytganda saqlanib qoladi
   const [productSearch, setProductSearch] = useState<ProductInquiry>(() => {
@@ -148,11 +137,8 @@ export default function Products(props: ProductsProps) {
           {/* STORE HEADER & SEARCH */}
           <Stack className="avatar-big-box">
             <Box className="top-text">
-              <h1>Wholesale catalogue</h1>
-              <p>
-                Bulk dairy, feed and fertilizer from Eco Agro Farm, and farm
-                technology from Eco Tech.
-              </p>
+              <h1>{t("products.title")}</h1>
+              <p>{t("products.subtitle")}</p>
             </Box>
             <Stack className="single-search-big-box">
               <SearchIcon className="search-icon" />
@@ -160,7 +146,7 @@ export default function Products(props: ProductsProps) {
                 type="search"
                 className="single-search-input"
                 name="singleResearch"
-                placeholder="Search products"
+                placeholder={t("products.search")}
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
                 onKeyDown={(e) => {
@@ -174,7 +160,7 @@ export default function Products(props: ProductsProps) {
                 variant="contained"
                 onClick={searchProductHandler}
               >
-                Search
+                {t("products.searchBtn")}
               </Button>
             </Stack>
           </Stack>
@@ -183,7 +169,7 @@ export default function Products(props: ProductsProps) {
           <Box className="shop-body">
             {/* CATEGORY SIDEBAR */}
             <aside className="shop-sidebar">
-              <span className="sidebar-title">Categories</span>
+              <span className="sidebar-title">{t("products.categories")}</span>
               <Stack className="category-navigation" role="tablist">
                 {categories.map((category) => (
                   <button
@@ -205,11 +191,11 @@ export default function Products(props: ProductsProps) {
               {/* SORT SECTION */}
               <Stack className="dishes-filter-section">
                 <Stack className="dishes-filter-box">
-                  <span className="sort-label">Sort by</span>
+                  <span className="sort-label">{t("products.sortBy")}</span>
                   {[
-                    { key: "createdAt", label: "Newest" },
-                    { key: "productPrice", label: "Price" },
-                    { key: "productViews", label: "Views" },
+                    { key: "createdAt", label: t("products.sort.new") },
+                    { key: "productPrice", label: t("products.sort.price") },
+                    { key: "productViews", label: t("products.sort.views") },
                   ].map((ele) => (
                     <button
                       key={ele.key}
@@ -248,12 +234,14 @@ export default function Products(props: ProductsProps) {
                           </div>
                           <button
                             className={"shop-btn"}
-                            aria-label={`Add ${product.productName} to basket`}
+                            aria-label={t("products.addAria", {
+                              name: productName(product),
+                            })}
                             onClick={(e) => {
                               onAdd({
                                 _id: product._id,
                                 quantity: unit.min,
-                                name: product.productName,
+                                name: productName(product),
                                 price: firstPackage
                                   ? firstPackage.price
                                   : product.productPrice,
@@ -261,7 +249,7 @@ export default function Products(props: ProductsProps) {
                                 unit: product.productUnit,
                                 min: unit.min,
                                 option: firstPackage
-                                  ? `${firstPackage.size} · ${firstPackage.label}`
+                                  ? packageText(firstPackage)
                                   : undefined,
                               });
 
@@ -273,19 +261,26 @@ export default function Products(props: ProductsProps) {
                         </div>
                         <Box className="product-body">
                           <span className="product-title">
-                            {product.productName}
+                            {productName(product)}
                           </span>
                           <span className="product-min">
                             {firstPackage
-                              ? `${product.productPackages?.length} sizes: ${product.productPackages
-                                  ?.map((pkg) => pkg.size)
-                                  .join(", ")}`
-                              : `Min order ${formatQty(unit.min, product.productUnit)}`}
+                              ? t("products.sizes", {
+                                  count: product.productPackages?.length ?? 0,
+                                  sizes: (product.productPackages ?? [])
+                                    .map((pkg) => sizeLabel(pkg.size))
+                                    .join(", "),
+                                })
+                              : t("products.minOrder", {
+                                  qty: formatQty(unit.min, product.productUnit),
+                                })}
                           </span>
                           <div className="product-meta">
                             <span className="product-price">
                               {firstPackage && (
-                                <span className="price-from">from </span>
+                                <span className="price-from">
+                                  {t("products.from")}
+                                </span>
                               )}
                               {formatPrice(
                                 firstPackage
@@ -314,11 +309,11 @@ export default function Products(props: ProductsProps) {
                     <span className="empty-state-icon">
                       <Inventory2OutlinedIcon />
                     </span>
-                    <strong>No products here yet</strong>
+                    <strong>{t("products.emptyTitle")}</strong>
                     <span>
                       {productSearch.search
-                        ? `Nothing matches "${productSearch.search}". Try another word or category.`
-                        : "Try another category, or come back soon for new arrivals."}
+                        ? t("products.emptySearch", { q: productSearch.search })
+                        : t("products.emptyHint")}
                     </span>
                   </Box>
                 )}
@@ -355,18 +350,18 @@ export default function Products(props: ProductsProps) {
         <Container>
           <Box className="section_head">
             <div>
-              <h2 className="section_title">Who produces it</h2>
-              <p>Two EcoLoop companies: a farm in Icheon and a tech lab in Seoul.</p>
+              <h2 className="section_title">{t("makers.title")}</h2>
+              <p>{t("makers.subtitle")}</p>
             </div>
           </Box>
           <Box className="brands-wrapper">
             {makers.map((maker) => (
-              <Box className="brand-card" key={maker.name}>
+              <Box className="brand-card" key={maker.key}>
                 <span className={`chip chip_${maker.category}`}>
                   {CategoryLabel[maker.category]}
                 </span>
-                <strong>{maker.name}</strong>
-                <p>{maker.note}</p>
+                <strong>{t(`makers.${maker.key}.name`)}</strong>
+                <p>{t(`makers.${maker.key}.note`)}</p>
               </Box>
             ))}
           </Box>
@@ -378,10 +373,8 @@ export default function Products(props: ProductsProps) {
           <Stack className="address-area">
             <Box className="section_head">
               <div>
-                <h2 className="section_title">Visit the store</h2>
-                <p>
-                  Seongsu-dong, Seongdong-gu, Seoul · open daily 10:00–20:00
-                </p>
+                <h2 className="section_title">{t("visit.title")}</h2>
+                <p>{t("visit.text")}</p>
               </div>
             </Box>
             <iframe

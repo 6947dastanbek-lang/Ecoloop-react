@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Container } from "@mui/material";
 import { impact } from "../../../lib/data/impact";
+import { useGlobals } from "../../hooks/useGlobals";
+import { useT } from "../../hooks/useT";
 
 // ECOLOOP: raqam ekranga chiqqanda 0 dan o'sib boradi
 function CountUp(props: {
@@ -44,6 +46,8 @@ const formatWon = (n: number) => `₩${(n / 1000000).toFixed(1)}M`;
 
 export default function Impact() {
   const ref = useRef<HTMLDivElement>(null);
+  const t = useT();
+  const { lang } = useGlobals();
   const [visible, setVisible] = useState<boolean>(false);
 
   useEffect(() => {
@@ -65,7 +69,21 @@ export default function Impact() {
   return (
     <div className="impact-frame" ref={ref}>
       <Container>
-        <h2 className="section_title">What your orders have done</h2>
+        <h2 className="section_title">{t("impact.title")}</h2>
+        {lang === "ko" ? (
+          <p className="impact-sentence">
+            {impact.since}년부터 ECOLOOP 수익으로 나무{" "}
+            <CountUp value={impact.trees} run={visible} />
+            그루를 심고, 해변과 강 정화 활동{" "}
+            <CountUp value={impact.cleanups} run={visible} />
+            회로 쓰레기 <CountUp value={impact.wasteKg} run={visible} />
+            kg을 수거했으며,{" "}
+            <CountUp value={impact.countries} run={visible} />
+            개국의 환경 단체와 자선 단체에{" "}
+            <CountUp value={impact.donatedWon} run={visible} format={formatWon} />
+            을 보냈습니다.
+          </p>
+        ) : (
         <p className="impact-sentence">
           Since {impact.since}, ECOLOOP profit has planted{" "}
           <CountUp value={impact.trees} run={visible} /> trees, paid for{" "}
@@ -76,8 +94,9 @@ export default function Impact() {
           to eco partners and charities in{" "}
           <CountUp value={impact.countries} run={visible} /> countries.
         </p>
+        )}
         <p className="impact-note">
-          We update these numbers after each project report.
+          {t("impact.note")}
         </p>
       </Container>
     </div>
