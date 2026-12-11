@@ -110,6 +110,9 @@
 .chip_FERTILIZER {
   --chip: var(--moss);
 }
+.chip_GRAIN {
+  --chip: var(--brick);
+}
 .chip_FARM_TECH {
   --chip: var(--plum);
 }

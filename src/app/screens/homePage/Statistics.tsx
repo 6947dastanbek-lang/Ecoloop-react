@@ -10,7 +10,7 @@ export default function Statistics() {
       <Container>
         <Stack className="info">
           <Stack className="static-box">
-            <Box className="static-num">4</Box>
+            <Box className="static-num">5</Box>
             <Box className="static-text">{t("stats.categories")}</Box>
           </Stack>
           <Stack className="static-box">

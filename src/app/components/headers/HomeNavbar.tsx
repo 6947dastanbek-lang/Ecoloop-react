@@ -203,6 +203,7 @@ export default function HomeNavbar(props: HomeNavbarProps) {
             <ul className={"loop-legend"}>
               <li className="chip chip_DAIRY">{t("category.DAIRY")}</li>
               <li className="chip chip_FEED">{t("category.FEED")}</li>
+              <li className="chip chip_GRAIN">{t("category.GRAIN")}</li>
               <li className="chip chip_FERTILIZER">{t("category.FERTILIZER")}</li>
               <li className="chip chip_FARM_TECH">{t("category.FARM_TECH")}</li>
             </ul>

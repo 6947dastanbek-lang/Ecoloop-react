@@ -13,6 +13,7 @@ export enum ProductStatus {
 export enum ProductCategory {
   DAIRY = "DAIRY",
   FEED = "FEED",
+  GRAIN = "GRAIN",
   FERTILIZER = "FERTILIZER",
   FARM_TECH = "FARM_TECH",
 }

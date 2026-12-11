@@ -149,6 +149,9 @@
 .tab_FEED {
   --chip: var(--amber);
 }
+.tab_GRAIN {
+  --chip: var(--brick);
+}
 .tab_FERTILIZER {
   --chip: var(--moss);
 }

@@ -4,13 +4,13 @@ import React from "react";
 export const LOOP_PATH =
   "M100,60 C125,20 180,20 180,60 C180,100 125,100 100,60 C75,20 20,20 20,60 C20,100 75,100 100,60 Z";
 
-const CATEGORY_DOTS = ["#3e7b4f", "#2e5bd8", "#b97a0f", "#8a4fa3"];
+const CATEGORY_DOTS = ["#3e7b4f", "#2e5bd8", "#b97a0f", "#b5482f", "#8a4fa3"];
 
 interface LoopMarkProps {
   size?: number;
   stroke?: string;
   strokeWidth?: number;
-  /** 4 ta kategoriya nuqtasi loop bo'ylab harakatlanadi */
+  /** kategoriya nuqtasi loop bo'ylab harakatlanadi */
   animated?: boolean;
   className?: string;
 }
@@ -46,7 +46,7 @@ export default function LoopMark(props: LoopMarkProps) {
               dur="9s"
               repeatCount="indefinite"
               path={LOOP_PATH}
-              begin={`${-index * 2.25}s`}
+              begin={`${(-index * 9) / CATEGORY_DOTS.length}s`}
             />
           </circle>
         ))}

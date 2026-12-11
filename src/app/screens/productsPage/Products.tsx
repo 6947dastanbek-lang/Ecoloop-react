@@ -49,12 +49,14 @@ interface ProductsProps {
 const makers = [
   { key: "dairy", category: ProductCategory.DAIRY },
   { key: "fields", category: ProductCategory.FEED },
+  { key: "grain", category: ProductCategory.GRAIN },
   { key: "compost", category: ProductCategory.FERTILIZER },
   { key: "lab", category: ProductCategory.FARM_TECH },
 ] as const;
 const categories = [
   ProductCategory.DAIRY,
   ProductCategory.FEED,
+  ProductCategory.GRAIN,
   ProductCategory.FERTILIZER,
   ProductCategory.FARM_TECH,
 ];
