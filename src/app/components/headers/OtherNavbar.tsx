@@ -68,6 +68,11 @@ export default function OtherNavbar(props: OtherNavbarProps) {
                 {t("nav.products")}
               </NavLink>
             </Box>
+            <Box className={"hover-line"}>
+              <NavLink to="/partnership" activeClassName={"underline"}>
+                {t("nav.partnership")}
+              </NavLink>
+            </Box>
             {authMember ? (
               <Box className={"hover-line"}>
                 <NavLink to="/orders" activeClassName={"underline"}>

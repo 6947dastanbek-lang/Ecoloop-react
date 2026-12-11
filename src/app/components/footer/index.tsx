@@ -28,6 +28,7 @@ export default function Footer() {
               <Box className={"foot-category-link"}>
                 <Link to="/">{t("nav.home")}</Link>
                 <Link to="/products">{t("nav.products")}</Link>
+                <Link to="/partnership">{t("nav.partnership")}</Link>
                 {authMember && <Link to="/orders">{t("nav.orders")}</Link>}
                 <Link to="/help">{t("nav.help")}</Link>
               </Box>

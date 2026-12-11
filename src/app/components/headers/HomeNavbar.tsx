@@ -68,6 +68,11 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                 {t("nav.products")}
               </NavLink>
             </Box>
+            <Box className={"hover-line"}>
+              <NavLink to="/partnership" activeClassName={"underline"}>
+                {t("nav.partnership")}
+              </NavLink>
+            </Box>
             {authMember ? (
               <Box className={"hover-line"}>
                 <NavLink to="/orders" activeClassName={"underline"}>
@@ -205,7 +210,6 @@ export default function HomeNavbar(props: HomeNavbarProps) {
               <li className="chip chip_FEED">{t("category.FEED")}</li>
               <li className="chip chip_GRAIN">{t("category.GRAIN")}</li>
               <li className="chip chip_FERTILIZER">{t("category.FERTILIZER")}</li>
-              <li className="chip chip_FARM_TECH">{t("category.FARM_TECH")}</li>
             </ul>
           </Box>
         </Stack>

@@ -52,14 +52,12 @@ const makers = [
   { key: "fields", category: ProductCategory.FEED },
   { key: "grain", category: ProductCategory.GRAIN },
   { key: "compost", category: ProductCategory.FERTILIZER },
-  { key: "lab", category: ProductCategory.FARM_TECH },
 ] as const;
 const categories = [
   ProductCategory.DAIRY,
   ProductCategory.FEED,
   ProductCategory.GRAIN,
   ProductCategory.FERTILIZER,
-  ProductCategory.FARM_TECH,
 ];
 export default function Products(props: ProductsProps) {
   const { onAdd } = props;
@@ -69,7 +67,7 @@ export default function Products(props: ProductsProps) {
   // ECOLOOP: tanlangan kategoriya/sort/sahifa mahsulotdan qaytganda saqlanib qoladi
   const [productSearch, setProductSearch] = useState<ProductInquiry>(() => {
     const saved = sessionStorage.getItem("productSearch");
-    return {
+    const initial = {
       page: 1,
       limit: 9,
       order: "createdAt",
@@ -77,6 +75,12 @@ export default function Products(props: ProductsProps) {
       ...(saved ? JSON.parse(saved) : {}),
       search: "",
     };
+    // Farm tech endi do'konda emas, hamkorlik sahifasida
+    if (!categories.includes(initial.productCategory)) {
+      initial.productCategory = ProductCategory.DAIRY;
+      initial.page = 1;
+    }
+    return initial;
   });
   const [searchText, setSearchText] = useState<string>(""); // input qiymatini saqlash
   const history = useHistory(); //router orqali boshqa sahifaga otish

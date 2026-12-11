@@ -12,6 +12,7 @@ import UserPage from "./screens/userPage";
 import HomeNavbar from "./components/headers/HomeNavbar";
 import OtherNavbar from "./components/headers/OtherNavbar";
 import Footer from "./components/footer";
+import PartnershipPage from "./screens/partnershipPage";
 import HelpPage from "./screens/helpPage";
 import { useState } from "react";
 import useBasket from "./hooks/useBasket";
@@ -97,6 +98,9 @@ function App() {
         </Route>
         <Route path="/member-page">
           <UserPage />
+        </Route>
+        <Route path="/partnership">
+          <PartnershipPage />
         </Route>
         <Route path="/help">
           <HelpPage />

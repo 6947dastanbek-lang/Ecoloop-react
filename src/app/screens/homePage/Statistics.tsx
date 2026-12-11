@@ -10,7 +10,7 @@ export default function Statistics() {
       <Container>
         <Stack className="info">
           <Stack className="static-box">
-            <Box className="static-num">5</Box>
+            <Box className="static-num">4</Box>
             <Box className="static-text">{t("stats.categories")}</Box>
           </Stack>
           <Stack className="static-box">
@@ -18,8 +18,8 @@ export default function Statistics() {
             <Box className="static-text">{t("stats.minOrder")}</Box>
           </Stack>
           <Stack className="static-box">
-            <Box className="static-num">+1</Box>
-            <Box className="static-text">{t("stats.points")}</Box>
+            <Box className="static-num">30%</Box>
+            <Box className="static-text">{t("stats.eco")}</Box>
           </Stack>
         </Stack>
       </Container>

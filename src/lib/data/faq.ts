@@ -9,10 +9,10 @@ export const faq = [
   },
   {
     question: "What is the minimum order?",
-    answer: "Each product shows its own minimum, for example 50 L of milk or 500 kg of silage. Farm tech comes in Small, Medium and Large sets, from one set. The whole order must be at least ₩100,000.",
+    answer: "Each product shows its own minimum, for example 50 L of milk or 500 kg of silage. The whole order must be at least ₩100,000.",
     ko: {
       question: "최소 주문 수량은 얼마인가요?",
-      answer: "상품마다 최소 수량이 표시되어 있습니다. 예를 들어 우유는 50L, 사일리지는 500kg부터입니다. 농업 기술 상품은 소형, 중형, 대형 세트로 1세트부터 판매합니다. 전체 주문 금액은 ₩100,000 이상이어야 합니다.",
+      answer: "상품마다 최소 수량이 표시되어 있습니다. 예를 들어 우유는 50L, 사일리지는 500kg부터입니다. 전체 주문 금액은 ₩100,000 이상이어야 합니다.",
     },
   },
   {
@@ -40,11 +40,11 @@ export const faq = [
     },
   },
   {
-    question: "What do the conditions mean?",
-    answer: "New is unused. Like new and Used apply to farm machines we have refurbished, and any wear is described on the product page.",
+    question: "Can I buy farm equipment?",
+    answer: "Drones, milking systems and other equipment are offered through partnership, so they are not in the shop. Send a request on the Partnership page and we will agree on a plan and a price.",
     ko: {
-      question: "상품 상태는 무엇을 뜻하나요?",
-      answer: "새 상품은 사용하지 않은 상품입니다. 거의 새것과 중고는 저희가 정비한 농기계에 해당하며, 사용 흔적은 상품 페이지에 적혀 있습니다.",
+      question: "농업 장비도 살 수 있나요?",
+      answer: "드론, 착유 시스템 등의 장비는 상점이 아닌 파트너십으로 제공합니다. 파트너십 페이지에서 상담을 신청하시면 계획과 가격을 함께 정합니다.",
     },
   },
   {

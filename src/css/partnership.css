@@ -1,0 +1,288 @@
+/* ECOLOOP: hamkorlik sahifasi */
+.partnership-page {
+  padding-bottom: 96px;
+}
+.partnership-hero {
+  background: var(--ink);
+  color: #b8c6bc;
+}
+.partnership-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+  padding: 40px 0 64px;
+}
+.partnership-hero h1 {
+  margin: 0;
+  color: #fff;
+  font: 800 52px/1.05 var(--font_display);
+  letter-spacing: -0.03em;
+}
+.partnership-hero p {
+  max-width: 520px;
+  margin: 20px 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.partnership-hero video {
+  display: block;
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  border-radius: var(--radius_l);
+}
+.partnership-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 28px;
+}
+.partnership-primary.MuiButton-root {
+  padding: 11px 26px;
+  background: var(--moss_light);
+  color: var(--ink);
+}
+.partnership-primary.MuiButton-root:hover {
+  background: #97d3a5;
+}
+.partnership-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.partnership-call:hover {
+  text-decoration: underline;
+}
+
+.partnership-section {
+  margin-top: 88px;
+  scroll-margin-top: 24px;
+}
+.partnership-section .section_title {
+  margin: 0;
+}
+.partnership-intro {
+  max-width: 640px;
+  margin: 8px 0 28px;
+  color: var(--ink_soft);
+  line-height: 1.6;
+}
+
+/* Texnika ro'yxati */
+.equipment-list {
+  border-top: 1px solid var(--line);
+}
+.equipment {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.equipment img {
+  display: block;
+  width: 100%;
+  height: 168px;
+  object-fit: cover;
+  border-radius: var(--radius_m);
+}
+.equipment h3 {
+  margin: 0;
+  font: 700 24px/1.2 var(--font_display);
+}
+.equipment p {
+  max-width: 640px;
+  margin: 8px 0 14px;
+  color: var(--ink_soft);
+  line-height: 1.6;
+}
+.equipment button,
+.partnership-sent button {
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: var(--moss);
+  font: 600 15px var(--font_body);
+  cursor: pointer;
+}
+
+/* Qanday ishlaydi */
+.partnership-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.partnership-steps li {
+  counter-increment: step;
+  padding-top: 16px;
+  border-top: 3px solid var(--moss);
+}
+.partnership-steps strong {
+  font: 700 19px/1.3 var(--font_display);
+}
+.partnership-steps strong::before {
+  content: counter(step) ". ";
+}
+.partnership-steps p {
+  margin: 8px 0 0;
+  color: var(--ink_soft);
+  line-height: 1.6;
+}
+
+/* Narx */
+.partnership-price {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 56px;
+  padding: 44px;
+  border-radius: var(--radius_l);
+  background: #e2ece3;
+}
+.partnership-price p {
+  margin: 12px 0 0;
+  line-height: 1.6;
+}
+.partnership-price dl {
+  margin: 0;
+}
+.partnership-price dl > div + div {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(23, 35, 28, 0.15);
+}
+.partnership-price dt {
+  font-weight: 600;
+}
+.partnership-price dd {
+  margin: 2px 0 0;
+  color: var(--ink_soft);
+  line-height: 1.5;
+}
+
+/* Ariza */
+.partnership-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 56px;
+}
+.partnership-contact > div > p {
+  margin: 12px 0 20px;
+  color: var(--ink_soft);
+  line-height: 1.6;
+}
+.partnership-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font: 700 22px var(--font_display);
+  text-decoration: none;
+}
+.partnership-phone svg {
+  color: var(--moss);
+}
+.partnership-form,
+.partnership-sent {
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius_l);
+  background: var(--surface);
+}
+.partnership-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.partnership-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--ink_soft);
+  font-size: 14px;
+  font-weight: 600;
+}
+.partnership-form .wide,
+.partnership-form .MuiButton-root {
+  grid-column: 1 / -1;
+}
+.partnership-form input,
+.partnership-form select,
+.partnership-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius_s);
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 15px/1.5 var(--font_body);
+}
+.partnership-form textarea {
+  resize: vertical;
+}
+.partnership-form input:focus,
+.partnership-form select:focus,
+.partnership-form textarea:focus {
+  border-color: var(--ink);
+  outline: 1px solid var(--ink);
+}
+.partnership-sent > svg {
+  color: var(--moss);
+  font-size: 40px;
+}
+.partnership-sent strong {
+  display: block;
+  margin-top: 8px;
+  font: 700 24px/1.2 var(--font_display);
+}
+
+@media (max-width: 860px) {
+  .partnership-hero-inner,
+  .partnership-price,
+  .partnership-contact {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .partnership-hero h1 {
+    font-size: 38px;
+  }
+  .partnership-hero video {
+    height: 260px;
+  }
+  .partnership-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .partnership-section {
+    margin-top: 64px;
+  }
+}
+@media (max-width: 560px) {
+  .equipment,
+  .partnership-form,
+  .partnership-steps {
+    grid-template-columns: 1fr;
+  }
+  .equipment {
+    gap: 16px;
+  }
+  .equipment img {
+    height: 200px;
+  }
+  .partnership-price,
+  .partnership-form,
+  .partnership-sent {
+    padding: 24px;
+  }
+}

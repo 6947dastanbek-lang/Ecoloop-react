@@ -13,7 +13,8 @@ import { setStore, setChosenProduct } from "./slice";
 import { createSelector } from "reselect";
 import { retrieveChosenProduct, retrieveStore } from "./selector";
 import { Product } from "../../../lib/types/product";
-import { Link, useParams } from "react-router-dom";
+import { ProductCategory } from "../../../lib/enums/product.enum";
+import { Link, Redirect, useParams } from "react-router-dom";
 import { useEffect } from "react";
 import ProductService from "../../services/ProductService";
 import MemberService from "../../services/MemberService";
@@ -102,6 +103,12 @@ export default function ChosenProduct(props: ChosenProductProps) {
   };
 
   if (!chosenProduct) return null;
+  // ECOLOOP: texnika do'konda sotilmaydi — hamkorlik sahifasiga o'tkazamiz
+  if (
+    chosenProduct._id === productId &&
+    chosenProduct.productCategory === ProductCategory.FARM_TECH
+  )
+    return <Redirect to="/partnership" />;
   const packages = chosenProduct.productPackages ?? [];
   const chosenPackage = packages[packageIndex];
   const unitPrice = chosenPackage

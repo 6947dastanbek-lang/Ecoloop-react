@@ -216,6 +216,7 @@ html[lang="ko"] body {
   position: relative;
   flex-shrink: 1;
   min-width: 0;
+  align-self: flex-start; /* sarlavha balandligida */
 }
 .logo-img {
   display: block;
@@ -411,5 +412,8 @@ html[lang="ko"] body {
   }
   .head-main-txt {
     font-size: 46px;
+  }
+  .logo-frame {
+    align-self: center;
   }
 }
