@@ -107,14 +107,82 @@
 .chip_FEED {
   --chip: var(--amber);
 }
-.chip_FERTILIZER {
-  --chip: var(--moss);
-}
 .chip_GRAIN {
   --chip: var(--brick);
 }
+.chip_FERTILIZER {
+  --chip: var(--moss);
+}
 .chip_FARM_TECH {
   --chip: var(--plum);
+}
+
+/* ECOLOOP: ferma va sotuv ofisi xaritasi */
+.places {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: var(--radius_l);
+  background: var(--ink);
+}
+.places-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+}
+.place {
+  display: flex;
+  gap: 14px;
+  padding: 20px 18px;
+  border: 0;
+  border-radius: var(--radius_m);
+  background: none;
+  color: #b8c6bc;
+  font: 400 15px/1.5 var(--font_body);
+  text-align: left;
+  cursor: pointer;
+}
+.place > span,
+.place > span > * {
+  display: block;
+}
+.place strong {
+  margin-bottom: 2px;
+  color: #fff;
+  font: 700 19px/1.3 var(--font_display);
+}
+.place .place-note {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.place svg {
+  flex-shrink: 0;
+  color: var(--moss_light);
+}
+.place:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.place[aria-pressed="true"] {
+  background: rgba(127, 196, 143, 0.18);
+  color: #e3ebe5;
+}
+.place:focus-visible {
+  outline-color: var(--moss_light);
+}
+.places-map {
+  display: block;
+  width: 100%;
+  height: 480px;
+  border: 0;
+}
+@media (max-width: 860px) {
+  .places {
+    grid-template-columns: 1fr;
+  }
+  .places-map {
+    height: 360px;
+  }
 }
 
 /* Mahsulot kartasi (home + products sahifalarida) */

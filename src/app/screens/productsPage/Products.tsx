@@ -33,6 +33,7 @@ import {
   unitRules,
 } from "../../../lib/config";
 import { useHistory } from "react-router-dom";
+import StoreMap from "../homePage/StoreMap";
 import { CartItem } from "../../../lib/types/search";
 import { useT } from "../../hooks/useT";
 /** REDUX SLICE & SELECTOR */
@@ -370,28 +371,7 @@ export default function Products(props: ProductsProps) {
         </Container>
       </div>
       {/* ADDRESS SECTION */}
-      <div className="address">
-        <Container>
-          <Stack className="address-area">
-            <Box className="section_head">
-              <div>
-                <h2 className="section_title">{t("visit.title")}</h2>
-                <p>{t("visit.text")}</p>
-              </div>
-            </Box>
-            <iframe
-              title="EcoLoop store map"
-              src="https://maps.google.com/maps?q=Seongsu%20Station%2C%20Seoul%2C%20South%20Korea&output=embed"
-              width="100%"
-              height="420"
-              style={{ border: 0, borderRadius: "14px" }}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
-          </Stack>
-        </Container>
-      </div>
+      <StoreMap />
     </div>
   );
 }
