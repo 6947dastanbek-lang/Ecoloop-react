@@ -46,9 +46,23 @@ export default function HomeNavbar(props: HomeNavbarProps) {
   } = props;
   const { authMember } = useGlobals();
   const t = useT();
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
   return (
     <div className="home-navbar">
+      {/* ECOLOOP: ferma animatsiyasi (orqa fon) */}
+      <video
+        className="hero-video"
+        src="/video/farm.mp4"
+        poster="/video/farm.jpg"
+        autoPlay={!reducedMotion}
+        muted
+        loop
+        playsInline
+        aria-hidden="true"
+      />
       <Container className="navbar-container">
         <Stack className="menu">
           <Box>
@@ -201,8 +215,8 @@ export default function HomeNavbar(props: HomeNavbarProps) {
             <LoopMark
               className={"logo-img"}
               size={520}
-              strokeWidth={9}
-              stroke={"#2c3d32"}
+              strokeWidth={6}
+              stroke={"#fff"}
               animated
             />
             <ul className={"loop-legend"}>

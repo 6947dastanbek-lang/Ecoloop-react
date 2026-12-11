@@ -1,8 +1,35 @@
 /* ---------- NAVBAR (Home + Other) ---------- */
 .home-navbar {
+  position: relative;
+  min-height: min(56vw, 1040px); /* animatsiya nisbati: traktor loop ostida */
   background: var(--ink);
   color: #e3ebe5;
   overflow: hidden;
+}
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 80% bottom;
+}
+/* chapda matn o'qilishi uchun to'q parda */
+.home-navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(23, 35, 28, 0.92) 0%,
+    rgba(23, 35, 28, 0.8) 38%,
+    rgba(23, 35, 28, 0) 62%
+  );
+}
+.home-navbar .navbar-container {
+  position: relative;
+  z-index: 2;
 }
 .other-navbar {
   background: var(--ink);
@@ -233,8 +260,8 @@ html[lang="ko"] body {
   padding: 0;
 }
 .loop-legend .chip {
-  background: rgba(255, 255, 255, 0.08);
-  color: #dfe7e1;
+  background: var(--ink);
+  color: #fff;
 }
 
 /* ---------- BASKET ---------- */
@@ -406,9 +433,19 @@ html[lang="ko"] body {
   .links {
     flex-wrap: wrap;
   }
+  /* animatsiya faqat pastda, loop uning osmonida turadi */
+  .hero-video {
+    top: auto;
+    height: 480px;
+  }
+  .home-navbar::before {
+    top: auto;
+    height: 480px;
+    background: linear-gradient(180deg, var(--ink), rgba(23, 35, 28, 0) 35%);
+  }
   .header-frame {
     flex-direction: column !important;
-    padding: 24px 0 56px;
+    padding: 24px 0 220px;
   }
   .head-main-txt {
     font-size: 46px;
